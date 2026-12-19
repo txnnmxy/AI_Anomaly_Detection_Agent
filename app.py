@@ -47,6 +47,34 @@ def scores_for(metric: str) -> pd.DataFrame:
 DAILY_ALL, ANOM_ALL, INSIGHTS_ALL, EVALUATION = load()
 
 # ------------------------------------------------------------------ shared pieces
+HARM_LABEL = "Problem?"  # name of the tick-box column; the only label being renamed
+
+
+def flags_table(f: pd.DataFrame, labels: dict, directions: dict) -> pd.DataFrame:
+    """Anomaly rows for the tables and CSV export (same columns as before)."""
+    return pd.DataFrame({
+        "Date": f["day"].dt.date,
+        "Metric": f["metric"].map(lambda m: labels.get(m, m)),
+        "Detector": f["method"].map(METHOD_NAMES),
+        "Actual": f["actual"],
+        "Expected": f["baseline"],
+        "vs expected": f["deviation_pct"],
+        "Score": f["score"],
+        "Severity": f["severity"],
+        HARM_LABEL: f["harmful"].astype(bool),
+    })
+
+
+FLAG_COLUMNS = {
+    "Date": st.column_config.DateColumn("Date", format="DD MMM YYYY"),
+    "Actual": st.column_config.NumberColumn("Actual", format="%.2f"),
+    "Expected": st.column_config.NumberColumn("Expected", format="%.2f"),
+    "vs expected": st.column_config.NumberColumn("vs expected", format="%+.1f%%"),
+    "Score": st.column_config.NumberColumn("Score", format="%+.1f"),
+    HARM_LABEL: st.column_config.CheckboxColumn(HARM_LABEL),
+}
+
+
 def kpi_chart(metric: str, lo: pd.Timestamp, hi: pd.Timestamp, height: int = 420,
               highlight: pd.Timestamp | None = None, daily: pd.DataFrame | None = None,
               anomalies: pd.DataFrame | None = None, threshold: float = SEASONAL_THRESHOLD) -> go.Figure:
@@ -194,7 +222,7 @@ def anomalies_page():
                               default=list(ui.SEVERITY)) or []
         metrics = st.pills("KPI", list(METRICS), selection_mode="multi", default=list(METRICS),
                            format_func=LABELS.get) or []
-        harmful_only = st.toggle("Only bad-direction moves (e.g. orders down, cancellations up)")
+        harmful_only = st.toggle("Only problems (e.g. orders down, cancellations up)")
 
     f = ANOM[ANOM["method"].isin(methods) & ANOM["severity"].isin(severities) & ANOM["metric"].isin(metrics)]
     if harmful_only:
@@ -205,7 +233,7 @@ def anomalies_page():
         {"label": "Days affected", "value": f"{f['day'].nunique():,}", "delta_note": f"of {len(DAILY):,} days"},
         {"label": "Critical or high", "value": f"{f['severity'].isin(['Critical', 'High']).sum():,}",
          "delta_note": "score ≥ 8"},
-        {"label": "Bad direction", "value": f"{int(f['harmful'].sum()):,}", "delta_note": "hurt the business"},
+        {"label": "Problems", "value": f"{int(f['harmful'].sum()):,}", "delta_note": "hurt the business"},
     ])
 
     if not f.empty:
@@ -224,19 +252,8 @@ def anomalies_page():
 
     with ui.card("table"):
         ui.card_header("Flag detail", "Expected = same weekday, previous four weeks")
-        show = f.assign(metric=f["metric"].map(LABELS), method=f["method"].map(METHOD_NAMES),
-                        day=f["day"].dt.date)[["day", "metric", "method", "actual", "baseline", "deviation_pct",
-                                               "score", "severity", "harmful"]]
-        st.dataframe(show.sort_values(["day", "metric"], ascending=[False, True]), width="stretch", height=420,
-                     hide_index=True, column_config={
-                         "day": st.column_config.DateColumn("Date", format="DD MMM YYYY"),
-                         "metric": "KPI", "method": "Detector",
-                         "actual": st.column_config.NumberColumn("Actual", format="%.2f"),
-                         "baseline": st.column_config.NumberColumn("Expected", format="%.2f"),
-                         "deviation_pct": st.column_config.NumberColumn("vs expected", format="%+.1f%%"),
-                         "score": st.column_config.NumberColumn("Score", format="%+.1f"),
-                         "severity": "Severity",
-                         "harmful": st.column_config.CheckboxColumn("Bad direction")})
+        show = flags_table(f, LABELS, METRICS).sort_values(["Date", "Metric"], ascending=[False, True])
+        st.dataframe(show, width="stretch", height=420, hide_index=True, column_config=FLAG_COLUMNS)
         st.download_button("Download CSV", show.to_csv(index=False), "anomalies.csv", "text/csv")
     render_alert_card(INSIGHTS, "Olist e-commerce KPIs", "olist", default_window="All")
     ui.footer()
@@ -313,7 +330,7 @@ def insights_page():
     with c2:
         order = st.segmented_control("Sort", ["Severity", "Date"], default="Severity") or "Severity"
     with c3:
-        only_bad = st.toggle("Bad-direction only", value=True)
+        only_bad = st.toggle("Only problems", value=True)
     pool = [i for i in INSIGHTS if i["harmful"] or not only_bad]
     pool = sorted(pool, key=(lambda i: -i["max_abs_score"]) if order == "Severity" else (lambda i: i["day"]),
                   reverse=order == "Date")
@@ -447,7 +464,7 @@ def render_alert_card(insights: list[dict], source: str, prefix: str, default_wi
                                       key=f"{prefix}_win") or default_window
         with c3:
             st.write("")
-            harmful_only = st.toggle("Bad-direction only", value=True, key=f"{prefix}_harm")
+            harmful_only = st.toggle("Only problems", value=True, key=f"{prefix}_harm")
         days = {"Last 7 days": 7, "Last 30 days": 30, "All": None}[window]
         picked = alerts.select_alerts(insights, min_sev, days, harmful_only)
         end = max(pd.Timestamp(i["day"]) for i in insights) if insights else None
@@ -588,7 +605,7 @@ def upload_page():
                 "name": st.column_config.TextColumn("Display name"),
                 "kpi_type": st.column_config.SelectboxColumn("KPI type", options=list(upload.KPI_TYPES.values()),
                                                              required=True),
-                "bad_when": st.column_config.SelectboxColumn("Bad when it…", options=list(BAD_WHEN_KEYS),
+                "bad_when": st.column_config.SelectboxColumn("Problem when it…", options=list(BAD_WHEN_KEYS),
                                                              required=True),
             })
 
@@ -680,16 +697,8 @@ def upload_page():
 
     with ui.card("up_table"):
         ui.card_header("All flags", "Download to share or investigate further")
-        show = anomalies.assign(metric=anomalies["metric"].map(labels), method=anomalies["method"].map(METHOD_NAMES),
-                                day=anomalies["day"].dt.date)[["day", "metric", "method", "actual", "baseline",
-                                                               "deviation_pct", "score", "severity", "harmful"]]
-        st.dataframe(show, hide_index=True, width="stretch", height=320, column_config={
-            "day": st.column_config.DateColumn("Date", format="DD MMM YYYY"), "metric": "Metric",
-            "method": "Detector", "actual": st.column_config.NumberColumn("Actual", format="%.2f"),
-            "baseline": st.column_config.NumberColumn("Expected", format="%.2f"),
-            "deviation_pct": st.column_config.NumberColumn("vs expected", format="%+.1f%%"),
-            "score": st.column_config.NumberColumn("Score", format="%+.1f"), "severity": "Severity",
-            "harmful": st.column_config.CheckboxColumn("Bad direction")})
+        show = flags_table(anomalies, labels, directions)
+        st.dataframe(show, hide_index=True, width="stretch", height=320, column_config=FLAG_COLUMNS)
         st.download_button("Download results CSV", show.to_csv(index=False), "anomaly_results.csv", "text/csv")
     render_alert_card(insights, source, "up")
     ui.footer()
