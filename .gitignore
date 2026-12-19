@@ -11,3 +11,5 @@ Tanmay_Pagare_Resume*
 PROGRESS.md
 INTERVIEW_PREP.md
 .claude/
+.streamlit/secrets.toml
+reports/alert_preview.html

@@ -93,6 +93,24 @@ It handles messy real-world files: `;` or `,` separators, `31/01/2025` or `01/31
 several rows per day (combined automatically) and missing days. Files are processed in memory
 and never stored.
 
+## Email alerts
+
+Unusual days can be emailed as a styled report: severity, what changed, and where to look,
+with the problem side listed first.
+
+- **From the dashboard:** the *Email alert* card on the Anomalies and Upload pages. Pick a minimum
+  severity and a time window, preview the email, then send it to up to 10 addresses.
+- **On a schedule:** run every morning, e.g. with Windows Task Scheduler or cron:
+  ```bash
+  python -m src.alerts --to you@example.com --min-severity High --days 1
+  python -m src.alerts --to you@example.com --dry-run    # writes reports/alert_preview.html
+  ```
+
+**Setup:** copy `.streamlit/secrets.toml.example` to `.streamlit/secrets.toml` (git-ignored) and add
+SMTP settings. For Gmail, use an [App Password](https://myaccount.google.com/apppasswords), never
+your normal password. On a public deployment, set `access_code` so visitors can't send email from
+your account; sending is also capped at 5 emails per session.
+
 ## How accuracy is measured
 
 Real data has no labels, so `synthetic.py` simulates Olist-like data (trend, weekly and yearly
@@ -143,7 +161,7 @@ works without downloading the raw data.
 ```
 sql/            daily_kpis.sql, daily_category_revenue.sql
 src/            config, load_data, kpis, detection, synthetic, evaluate, explain, pipeline,
-                upload (bring-your-own-data), ui (dashboard design system)
+                upload (bring-your-own-data), alerts (email), ui (dashboard design system)
 app.py          Streamlit dashboard (5 pages)
 tests/          KPI maths, detector behaviour, explanation wording, upload parsing
 reports/        evaluation results (CSV + JSON)

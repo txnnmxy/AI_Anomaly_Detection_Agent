@@ -11,7 +11,7 @@ import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
 
-from src import ui, upload
+from src import alerts, ui, upload
 from src.detection import robust_scores
 from src.explain import LABELS, change_text, explain_all, fmt
 from src.kpis import METRICS
@@ -238,6 +238,7 @@ def anomalies_page():
                          "severity": "Severity",
                          "harmful": st.column_config.CheckboxColumn("Bad direction")})
         st.download_button("Download CSV", show.to_csv(index=False), "anomalies.csv", "text/csv")
+    render_alert_card(INSIGHTS, "Olist e-commerce KPIs", "olist", default_window="All")
     ui.footer()
 
 
@@ -420,6 +421,81 @@ def evaluation_page():
         with st.expander("Table view"):
             st.dataframe(summary.drop(columns="method"), hide_index=True, width="stretch")
     ui.footer()
+
+
+def app_secrets() -> dict:
+    try:
+        return {k: dict(v) if hasattr(v, "items") else v for k, v in st.secrets.items()}
+    except Exception:  # no secrets file: alerts can still be previewed, just not sent
+        return {}
+
+
+MAX_SENDS_PER_SESSION = 5
+
+
+def render_alert_card(insights: list[dict], source: str, prefix: str, default_window: str = "Last 30 days") -> None:
+    """Preview and send an email alert for the selected anomalies."""
+    secrets = app_secrets()
+    smtp = alerts.load_smtp_config(secrets)
+    alert_cfg = secrets.get("alerts", {})
+    with ui.card(f"{prefix}_email"):
+        ui.card_header("Email alert", "Send the unusual days to your inbox or your team")
+        c1, c2, c3 = st.columns([1.1, 1.1, 1], gap="medium")
+        min_sev = c1.segmented_control("Minimum severity", ["Medium", "High", "Critical"], default="High",
+                                       key=f"{prefix}_sev") or "High"
+        window = c2.segmented_control("Window", ["Last 7 days", "Last 30 days", "All"], default=default_window,
+                                      key=f"{prefix}_win") or default_window
+        with c3:
+            st.write("")
+            harmful_only = st.toggle("Bad-direction only", value=True, key=f"{prefix}_harm")
+        days = {"Last 7 days": 7, "Last 30 days": 30, "All": None}[window]
+        picked = alerts.select_alerts(insights, min_sev, days, harmful_only)
+        end = max(pd.Timestamp(i["day"]) for i in insights) if insights else None
+        period = (f"{window} of data" + (f", to {end:%d %b %Y}" if end is not None else "")
+                  + f" · severity {min_sev} and above")
+        subject, text, html_doc = alerts.build_email(picked, source, period, alert_cfg.get("dashboard_url"))
+
+        st.markdown(f'<p class="card-sub" style="margin-top:.4rem"><b style="color:{ui.INK}">{len(picked)}</b> '
+                    f'day{"s" if len(picked) != 1 else ""} match · subject: “{ui.esc(subject)}”</p>',
+                    unsafe_allow_html=True)
+        with st.expander("Preview the email"):
+            st.html(html_doc)
+
+        r1, r2 = st.columns([2.2, 1], vertical_alignment="bottom", gap="medium")
+        to = r1.text_input("Send to", placeholder="you@example.com, team@example.com", key=f"{prefix}_to")
+        code = ""
+        if alert_cfg.get("access_code"):
+            code = r2.text_input("Access code", type="password", key=f"{prefix}_code",
+                                 help="Set by the owner, so a public dashboard can't be used to send spam")
+        send = st.button("Send alert email", type="primary", disabled=smtp is None or not picked,
+                         key=f"{prefix}_send")
+        if smtp is None:
+            st.caption("Sending is switched off until mail settings are added to `.streamlit/secrets.toml` "
+                       "(see README → Email alerts). You can still preview the email above.")
+        elif not picked:
+            st.caption("Nothing matches these settings, so there is nothing to send.")
+
+        if send:
+            sent = st.session_state.get("alerts_sent", 0)
+            try:
+                recipients = alerts.parse_recipients(to)
+            except ValueError as exc:
+                st.error(str(exc))
+                return
+            if alert_cfg.get("access_code") and code != alert_cfg["access_code"]:
+                st.error("Wrong access code.")
+                return
+            if sent >= MAX_SENDS_PER_SESSION:
+                st.error(f"Limit of {MAX_SENDS_PER_SESSION} emails per session reached.")
+                return
+            try:
+                with st.spinner("Sending…"):
+                    alerts.send_email(smtp, recipients, subject, text, html_doc)
+            except Exception as exc:  # SMTP errors come in many types; show a readable message
+                st.error(alerts.friendly_error(exc))
+                return
+            st.session_state["alerts_sent"] = sent + 1
+            st.success(f"Alert sent to {', '.join(recipients)}.")
 
 
 @st.cache_data
@@ -612,6 +688,7 @@ def upload_page():
             "score": st.column_config.NumberColumn("Score", format="%+.1f"), "severity": "Severity",
             "harmful": st.column_config.CheckboxColumn("Bad direction")})
         st.download_button("Download results CSV", show.to_csv(index=False), "anomaly_results.csv", "text/csv")
+    render_alert_card(insights, source, "up")
     ui.footer()
 
 
