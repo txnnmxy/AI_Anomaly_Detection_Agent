@@ -1,6 +1,6 @@
 """E-commerce KPI Anomaly Detector - Streamlit dashboard.
 
-Run:  streamlit run app.py      (after: python -m src.pipeline  and  python -m src.evaluate)
+Run:  python -m streamlit run app.py     (outputs come from: python -m src.pipeline / python -m src.evaluate)
 """
 from __future__ import annotations
 
@@ -11,25 +11,21 @@ import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
 
+from src import ui
 from src.detection import robust_scores
-from src.explain import LABELS, fmt
+from src.explain import LABELS, change_text, fmt
 from src.kpis import METRICS
 
 ROOT = Path(__file__).parent
 PROC, REPORTS = ROOT / "data" / "processed", ROOT / "reports"
+SEASONAL_THRESHOLD = 3.5
+METHOD_NAMES = {"seasonal": "Seasonal robust score", "isolation_forest": "Isolation Forest",
+                "zscore": "Global z-score", "combined": "Seasonal + Isolation Forest"}
+CHART_CONFIG = {"displayModeBar": False}
 
-# Palette (validated categorical slots + fixed status colors; see README "Design")
-BLUE, ORANGE, AQUA, RED = "#257de0", "#f47230", "#00b894", "#ec4647"
-INK, INK2, GRID, AXIS = "#191919", "#666666", "#e7e7e7", "#c2c2c2"
-SEVERITY_STYLE = {  # status colour + marker shape, so severity is never colour-alone
-    "Critical": ("#dc3c3d", "diamond"), "High": ("#f18a59", "triangle-up"),
-    "Medium": ("#fbb315", "circle"), "Low": ("#9c9c9c", "circle-open"),
-}
-SEVERITY_ICON = {"Critical": "🔴 Critical", "High": "🟠 High", "Medium": "🟡 Medium", "Low": "⚪ Low"}
-METHOD_NAMES = {"seasonal": "Seasonal robust score", "isolation_forest": "Isolation Forest (multivariate)",
-                "zscore": "Global z-score (naive baseline)"}
-
-st.set_page_config(page_title="KPI Anomaly Detector", page_icon="📈", layout="wide")
+st.set_page_config(page_title="KPI Anomaly Detector", page_icon="◆", layout="wide",
+                   initial_sidebar_state="expanded")
+ui.inject_css()
 
 
 # ------------------------------------------------------------------ data
@@ -43,262 +39,398 @@ def load():
     return daily, anomalies, insights, evaluation
 
 
-def style(fig: go.Figure, height: int = 380, title: str | None = None) -> go.Figure:
-    fig.update_layout(
-        template="plotly_white", height=height, margin=dict(l=10, r=10, t=85 if title else 10, b=10),
-        title=dict(text=title, font=dict(size=15, color=INK), y=0.98, yanchor="top") if title else None,
-        font=dict(family="system-ui, Segoe UI, sans-serif", color=INK2, size=12),
-        legend=dict(orientation="h", yanchor="bottom", y=1.02, x=0, title=None),
-        hoverlabel=dict(bgcolor="white", font_color=INK),
-    )
-    fig.update_xaxes(showgrid=False, linecolor=AXIS)
-    fig.update_yaxes(gridcolor=GRID, zeroline=False)
-    return fig
+@st.cache_data
+def scores_for(metric: str) -> pd.DataFrame:
+    return robust_scores(DAILY_ALL.set_index("day")[metric], metric)
 
 
-def kpi_chart(daily: pd.DataFrame, anomalies: pd.DataFrame, metric: str, height=400) -> go.Figure:
-    lo, hi = daily["day"].min(), daily["day"].max()
-    # baseline from the full history, so a zoomed window still has its first weeks of baseline
-    r = robust_scores(daily_all.set_index("day")[metric], metric).loc[lo:hi]
-    anomalies = anomalies[anomalies["day"].between(lo, hi)]
+DAILY_ALL, ANOM_ALL, INSIGHTS_ALL, EVALUATION = load()
+
+# ------------------------------------------------------------------ sidebar
+with st.sidebar:
+    st.markdown('<div class="brand">KPI Anomaly<br>Detector</div>'
+                '<div class="brand-sub">Olist · Brazil · 2017–2018</div>', unsafe_allow_html=True)
+    dmin, dmax = DAILY_ALL["day"].min().date(), DAILY_ALL["day"].max().date()
+    rng = st.date_input("Period", (dmin, dmax), min_value=dmin, max_value=dmax, format="DD/MM/YYYY")
+    START, END = (pd.Timestamp(rng[0]), pd.Timestamp(rng[1])) if len(rng) == 2 \
+        else (pd.Timestamp(dmin), pd.Timestamp(dmax))
+    st.markdown(
+        '<div class="side-note">Each day is compared with the <b>same weekday over the previous four weeks</b>. '
+        'Days far outside that normal range are flagged, scored for severity and explained.<br><br>'
+        '<a href="https://github.com/txnnmxy/AI_Anomaly_Detection_Agent">View source on GitHub →</a></div>',
+        unsafe_allow_html=True)
+
+DAILY = DAILY_ALL[DAILY_ALL["day"].between(START, END)]
+ANOM = ANOM_ALL[ANOM_ALL["day"].between(START, END)]
+INSIGHTS = [i for i in INSIGHTS_ALL if START <= pd.Timestamp(i["day"]) <= END]
+PERIOD = f"{START:%d %b %Y} – {END:%d %b %Y}"
+
+
+# ------------------------------------------------------------------ shared pieces
+def kpi_chart(metric: str, lo: pd.Timestamp, hi: pd.Timestamp, height: int = 420,
+              highlight: pd.Timestamp | None = None) -> go.Figure:
+    r = scores_for(metric)
+    upper = r["baseline"] + SEASONAL_THRESHOLD * r["scale"]
+    lower = (r["baseline"] - SEASONAL_THRESHOLD * r["scale"]).clip(lower=0)
+    window = slice(lo, hi)
+    actual = DAILY_ALL.set_index("day")[metric].loc[window]
+
     fig = go.Figure()
-    fig.add_scatter(x=daily["day"], y=daily[metric], name="Daily value", mode="lines",
-                    line=dict(color=BLUE, width=1.5),
-                    hovertemplate="%{x|%a %d %b %Y}<br>Actual: %{y:,.2f}<extra></extra>")
-    fig.add_scatter(x=r.index, y=r["baseline"], name="Expected (same weekday, last 4 weeks)", mode="lines",
-                    line=dict(color="#9c9c9c", width=1.2, dash="dot"),
-                    hovertemplate="Expected: %{y:,.2f}<extra></extra>")
-    a = anomalies[(anomalies["metric"] == metric) & (anomalies["method"] == "seasonal")]
-    for sev, (color, symbol) in SEVERITY_STYLE.items():
+    fig.add_scatter(x=lower.loc[window].index, y=lower.loc[window], mode="lines", line=dict(width=0),
+                    hoverinfo="skip", showlegend=False)
+    fig.add_scatter(x=upper.loc[window].index, y=upper.loc[window], mode="lines", line=dict(width=0),
+                    fill="tonexty", fillcolor="rgba(168,135,79,0.13)", name="Normal range", hoverinfo="skip")
+    long_view = (hi - lo).days > 120  # on long views the expected line just adds noise; the band says enough
+    fig.add_scatter(x=r.loc[window].index, y=r["baseline"].loc[window], mode="lines", name="Expected",
+                    line=dict(color=ui.CHAMPAGNE, width=1.4, dash="dot"), visible="legendonly" if long_view else True,
+                    hovertemplate="Expected %{y:,.2f}<extra></extra>")
+    fig.add_scatter(x=actual.index, y=actual, mode="lines", name="Actual", line=dict(color=ui.INK, width=1.6),
+                    hovertemplate="<b>%{x|%a %d %b %Y}</b><br>Actual %{y:,.2f}<extra></extra>")
+    a = ANOM_ALL[(ANOM_ALL["metric"] == metric) & (ANOM_ALL["method"] == "seasonal")
+                 & ANOM_ALL["day"].between(lo, hi)]
+    for sev, (color, symbol) in ui.SEVERITY.items():
         s = a[a["severity"] == sev]
         if s.empty:
             continue
-        fig.add_scatter(x=s["day"], y=s["actual"], mode="markers", name=f"{sev} anomaly",
-                        marker=dict(color=color, symbol=symbol, size=11, line=dict(color="white", width=2)),
+        fig.add_scatter(x=s["day"], y=s["actual"], mode="markers", name=sev,
+                        marker=dict(color=color if symbol != "circle-open" else "#FFFFFF", symbol=symbol, size=11,
+                                    line=dict(color="#FFFFFF" if symbol != "circle-open" else color, width=2)),
                         customdata=s[["deviation_pct", "score"]],
-                        hovertemplate=f"<b>{sev}</b> %{{x|%a %d %b %Y}}<br>Actual: %{{y:,.2f}}"
-                                      "<br>vs expected: %{customdata[0]:+.0f}%<br>Score: %{customdata[1]:+.1f}"
-                                      "<extra></extra>")
+                        hovertemplate=f"<b>{sev} anomaly</b><br>%{{customdata[0]:+.0f}}% vs expected"
+                                      "<br>score %{customdata[1]:+.1f}<extra></extra>")
+    if highlight is not None:
+        fig.add_vline(x=highlight, line=dict(color=ui.CHAMPAGNE, width=1, dash="dot"))
     fig.update_layout(hovermode="x unified")
-    return style(fig, height)
+    fig = ui.style_fig(fig, height)
+    fig.update_layout(legend_traceorder="normal")
+    return fig
 
 
-# ------------------------------------------------------------------ app
-daily_all, anomalies_all, insights_all, evaluation = load()
+def period_kpis(d: pd.DataFrame) -> dict:
+    paid = d["orders"].sum() - d["canceled_orders"].sum()
+    return {
+        "orders": d["orders"].sum(),
+        "revenue": d["revenue"].sum(),
+        "aov": d["revenue"].sum() / paid if paid else float("nan"),
+        "cancel": d["canceled_orders"].sum() / d["orders"].sum() * 100 if d["orders"].sum() else float("nan"),
+        "late": d["late_deliveries"].sum() / d["delivered_orders"].sum() * 100
+        if d["delivered_orders"].sum() else float("nan"),
+    }
 
-st.sidebar.title("📈 KPI Anomaly Detector")
-st.sidebar.caption("Olist Brazilian e-commerce · Feb 2017 – Aug 2018")
-page = st.sidebar.radio("Page", ["Overview", "Anomalies", "Insights", "Model evaluation"])
-dmin, dmax = daily_all["day"].min().date(), daily_all["day"].max().date()
-date_range = st.sidebar.date_input("Date range", (dmin, dmax), min_value=dmin, max_value=dmax)
-start, end = (pd.Timestamp(date_range[0]), pd.Timestamp(date_range[1])) if len(date_range) == 2 \
-    else (pd.Timestamp(dmin), pd.Timestamp(dmax))
 
-daily = daily_all[daily_all["day"].between(start, end)]
-anomalies = anomalies_all[anomalies_all["day"].between(start, end)]
-insights = [i for i in insights_all if start <= pd.Timestamp(i["day"]) <= end]
+def delta(key: str, kind: str, good_when_up: bool | None):
+    """Last 4 weeks of the period vs the 4 weeks before."""
+    end = DAILY["day"].max()
+    cur = DAILY[DAILY["day"] > end - pd.Timedelta(days=28)]
+    prev = DAILY[(DAILY["day"] <= end - pd.Timedelta(days=28)) & (DAILY["day"] > end - pd.Timedelta(days=56))]
+    if len(prev) < 28:
+        return None, None
+    c, p = period_kpis(cur)[key], period_kpis(prev)[key]
+    if pd.isna(c) or pd.isna(p) or (kind == "pct" and p == 0):
+        return None, None
+    diff = (c - p) / p * 100 if kind == "pct" else c - p
+    text = f"{'▲' if diff >= 0 else '▼'} {abs(diff):.1f}{'%' if kind == 'pct' else ' pts'}"
+    good = None if good_when_up is None or abs(diff) < 0.05 else (diff > 0) == good_when_up
+    return text, good
 
-# ------------------------------------------------------------------ Overview
-if page == "Overview":
-    st.title("Overview")
-    st.caption("Daily KPIs computed in SQL from ~100k Olist orders. Anomalies are days that differ "
-               "sharply from what is normal for that weekday.")
 
-    paid = daily["orders"].sum() - daily["canceled_orders"].sum()
-    row1, row2 = st.columns(3, border=True), st.columns(3, border=True)
-    row1[0].metric("Orders", f"{daily['orders'].sum():,}")
-    row1[1].metric("Revenue", f"R$ {daily['revenue'].sum() / 1e6:,.2f}M")
-    row1[2].metric("Avg order value", f"R$ {daily['revenue'].sum() / max(paid, 1):,.2f}")
-    row2[0].metric("Cancellation rate", f"{daily['canceled_orders'].sum() / max(daily['orders'].sum(), 1) * 100:.2f}%")
-    row2[1].metric("Late delivery rate",
-                   f"{daily['late_deliveries'].sum() / max(daily['delivered_orders'].sum(), 1) * 100:.1f}%")
-    row2[2].metric("Anomalous days", f"{len(insights)}",
-                   help="Days flagged by the seasonal detector or the multivariate Isolation Forest")
+def weekly(fn) -> list[float]:
+    return [fn(g) for _, g in DAILY.groupby(pd.Grouper(key="day", freq="W")) if len(g) >= 4][-40:]
 
-    metric = st.selectbox("Metric", list(METRICS), format_func=lambda m: LABELS[m])
-    st.plotly_chart(kpi_chart(daily, anomalies, metric), use_container_width=True)
 
-    st.subheader("Most severe anomalous days in this period")
-    st.caption("Full explanations on the Insights page.")
-    for i in insights[:6]:
-        st.markdown(f"**{i['day']}** ({i['weekday'][:3]}) · {SEVERITY_ICON[i['severity']]} · {i['headline']}"
-                    + (f" · _{i['calendar']}_" if i["calendar"] else ""))
-    if not insights:
-        st.info("No anomalies in this date range.")
+# ------------------------------------------------------------------ pages
+def overview():
+    ui.hero("Olist · Brazilian e-commerce · daily monitoring",
+            "Anomaly overview",
+            "Seven business KPIs computed in SQL from ~100k real marketplace orders, checked every day "
+            "against what is normal for that weekday.")
 
-# ------------------------------------------------------------------ Anomalies
-elif page == "Anomalies":
-    st.title("Anomalies")
-    c1, c2, c3, c4 = st.columns(4)
-    methods = c1.multiselect("Detector", list(METHOD_NAMES), default=["seasonal", "isolation_forest"],
-                             format_func=METHOD_NAMES.get)
-    severities = c2.multiselect("Severity", list(SEVERITY_STYLE), default=list(SEVERITY_STYLE))
-    metrics = c3.multiselect("Metric", list(METRICS), default=list(METRICS), format_func=LABELS.get)
-    harmful_only = c4.toggle("Only bad-direction moves", value=False,
-                             help="e.g. orders down or cancellations up; hides good surprises like Black Friday")
+    k = period_kpis(DAILY)
+    anomalous_days = {i["day"] for i in INSIGHTS}
+    items = []
+    for label, key, value, kind, up_good, fn in [
+        ("Orders", "orders", f"{k['orders']:,.0f}", "pct", True, lambda g: g["orders"].sum()),
+        ("Revenue", "revenue", f"R$ {k['revenue'] / 1e6:,.2f}M", "pct", True, lambda g: g["revenue"].sum()),
+        ("Average order value", "aov", f"R$ {k['aov']:,.0f}", "pct", None, lambda g: period_kpis(g)["aov"]),
+        ("Cancellation rate", "cancel", f"{k['cancel']:.2f}%", "pts", False, lambda g: period_kpis(g)["cancel"]),
+        ("Late delivery rate", "late", f"{k['late']:.1f}%", "pts", False, lambda g: period_kpis(g)["late"]),
+    ]:
+        d_text, d_good = delta(key, kind, up_good)
+        items.append({"label": label, "value": value, "delta": d_text, "good": d_good,
+                      "delta_note": "vs prior 4 weeks" if d_text else "", "spark": ui.sparkline(weekly(fn))})
+    items.append({"label": "Anomalous days", "value": f"{len(anomalous_days)}",
+                  "delta_note": f"{len(anomalous_days) / max(len(DAILY), 1) * 100:.0f}% of days in period",
+                  "spark": ui.sparkline(weekly(lambda g: sum(d.strftime('%Y-%m-%d') in anomalous_days
+                                                             for d in g['day'])), color=ui.SEVERITY['Critical'][0])})
+    ui.kpi_grid(items)
 
-    f = anomalies[anomalies["method"].isin(methods) & anomalies["severity"].isin(severities)
-                  & anomalies["metric"].isin(metrics)]
+    with ui.card("trend"):
+        left, right = st.columns([3, 1.2], vertical_alignment="bottom")
+        with right:
+            metric = st.selectbox("Metric", list(METRICS), format_func=LABELS.get, label_visibility="collapsed")
+        with left:
+            ui.card_header(f"{LABELS[metric]} over time",
+                           "Shaded band = normal range for that weekday · markers = flagged days by severity")
+        st.plotly_chart(kpi_chart(metric, START, END), width="stretch", config=CHART_CONFIG)
+
+    c1, c2 = st.columns([1.6, 1], gap="medium")
+    with c1, ui.card("alerts"):
+        ui.card_header("Most significant days", "Ranked by how far the day was from normal")
+        rows = []
+        for i in INSIGHTS[:5]:
+            d = pd.Timestamp(i["day"])
+            note = f'<div class="alert-note">{ui.esc(i["calendar"])}</div>' if i["calendar"] else ""
+            rows.append(f'<div class="alert"><div class="alert-date"><span class="d">{d:%d}</span>'
+                        f'<span class="m">{d:%b %Y}</span></div><div>{ui.pill(i["severity"])}'
+                        f'<div class="alert-head">{ui.esc(i["headline"])}</div>{note}</div></div>')
+        st.markdown("".join(rows) or '<p class="card-sub">No anomalies in this period.</p>', unsafe_allow_html=True)
+    with c2, ui.card("bymetric"):
+        ui.card_header("Where anomalies appear", "Flagged days per KPI (seasonal detector)")
+        s = ANOM[ANOM["method"] == "seasonal"].groupby("metric")["day"].nunique().reindex(list(METRICS)).fillna(0)
+        s = s.sort_values()
+        fig = go.Figure(go.Bar(x=s.values, y=[LABELS[m] for m in s.index], orientation="h",
+                               marker=dict(color=ui.SAPPHIRE, cornerradius=4), text=s.astype(int).values,
+                               textposition="outside", textfont=dict(color=ui.INK2, size=11),
+                               hovertemplate="%{y}: %{x} days<extra></extra>"))
+        fig.update_xaxes(showticklabels=False, range=[0, max(s.max() * 1.18, 1)])
+        st.plotly_chart(ui.style_fig(fig, 420, legend=False), width="stretch", config=CHART_CONFIG)
+    ui.footer()
+
+
+def anomalies_page():
+    ui.hero("Detector output", "All anomalies",
+            "Every flag raised in the selected period. Filter by detector, severity and KPI, then export.")
+    with ui.card("filters"):
+        c1, c2 = st.columns([1.3, 1])
+        methods = c1.pills("Detector", ["seasonal", "isolation_forest", "zscore"], selection_mode="multi",
+                           default=["seasonal", "isolation_forest"], format_func=METHOD_NAMES.get) or []
+        severities = c2.pills("Severity", list(ui.SEVERITY), selection_mode="multi",
+                              default=list(ui.SEVERITY)) or []
+        metrics = st.pills("KPI", list(METRICS), selection_mode="multi", default=list(METRICS),
+                           format_func=LABELS.get) or []
+        harmful_only = st.toggle("Only bad-direction moves (e.g. orders down, cancellations up)")
+
+    f = ANOM[ANOM["method"].isin(methods) & ANOM["severity"].isin(severities) & ANOM["metric"].isin(metrics)]
     if harmful_only:
         f = f[f["harmful"]]
-    st.caption(f"{len(f)} flags on {f['day'].nunique()} days")
+
+    ui.kpi_grid([
+        {"label": "Flags", "value": f"{len(f):,}", "delta_note": "rows matching the filters"},
+        {"label": "Days affected", "value": f"{f['day'].nunique():,}", "delta_note": f"of {len(DAILY):,} days"},
+        {"label": "Critical or high", "value": f"{f['severity'].isin(['Critical', 'High']).sum():,}",
+         "delta_note": "score ≥ 8"},
+        {"label": "Bad direction", "value": f"{int(f['harmful'].sum()):,}", "delta_note": "hurt the business"},
+    ])
 
     if not f.empty:
-        by_metric = f.groupby("metric").size().sort_values()
-        fig = go.Figure(go.Bar(x=by_metric.values, y=[LABELS[m] for m in by_metric.index], orientation="h",
-                               marker=dict(color=BLUE, cornerradius=4),
-                               hovertemplate="%{y}: %{x} flags<extra></extra>"))
-        left, right = st.columns([1, 2])
-        left.plotly_chart(style(fig, 300, "Flags by metric"), use_container_width=True)
-        monthly = f.assign(month=f["day"].dt.to_period("M").dt.to_timestamp()).groupby("month")["day"].nunique()
-        fig2 = go.Figure(go.Bar(x=monthly.index, y=monthly.values, marker=dict(color=BLUE, cornerradius=4),
-                                hovertemplate="%{x|%b %Y}: %{y} days<extra></extra>"))
-        right.plotly_chart(style(fig2, 300, "Anomalous days per month"), use_container_width=True)
+        monthly = (f.assign(month=f["day"].dt.to_period("M").dt.to_timestamp())
+                   .groupby(["month", "severity"])["day"].nunique().unstack(fill_value=0))
+        with ui.card("monthly"):
+            ui.card_header("Anomalous days per month", "Stacked by severity")
+            fig = go.Figure()
+            for sev in ["Critical", "High", "Medium", "Low"]:
+                if sev in monthly:
+                    fig.add_bar(x=monthly.index, y=monthly[sev], name=sev,
+                                marker=dict(color=ui.SEVERITY[sev][0], line=dict(color="#FFFFFF", width=1.5)),
+                                hovertemplate="%{x|%b %Y}: %{y} " + sev.lower() + " days<extra></extra>")
+            fig.update_layout(barmode="stack", bargap=0.35)
+            st.plotly_chart(ui.style_fig(fig, 300), width="stretch", config=CHART_CONFIG)
 
-    show = f.assign(metric=f["metric"].map(LABELS), method=f["method"].map(METHOD_NAMES),
-                    day=f["day"].dt.date)[["day", "metric", "method", "actual", "baseline", "deviation_pct",
-                                           "score", "severity", "harmful"]]
-    st.dataframe(show.sort_values(["day", "metric"], ascending=[False, True]), use_container_width=True,
-                 hide_index=True, column_config={
-                     "deviation_pct": st.column_config.NumberColumn("vs expected", format="%+.1f%%"),
-                     "baseline": st.column_config.NumberColumn("expected", format="%.2f"),
-                     "actual": st.column_config.NumberColumn(format="%.2f"),
-                     "harmful": st.column_config.CheckboxColumn("bad direction")})
-    st.download_button("Download CSV", show.to_csv(index=False), "anomalies.csv", "text/csv")
+    with ui.card("table"):
+        ui.card_header("Flag detail", "Expected = same weekday, previous four weeks")
+        show = f.assign(metric=f["metric"].map(LABELS), method=f["method"].map(METHOD_NAMES),
+                        day=f["day"].dt.date)[["day", "metric", "method", "actual", "baseline", "deviation_pct",
+                                               "score", "severity", "harmful"]]
+        st.dataframe(show.sort_values(["day", "metric"], ascending=[False, True]), width="stretch", height=420,
+                     hide_index=True, column_config={
+                         "day": st.column_config.DateColumn("Date", format="DD MMM YYYY"),
+                         "metric": "KPI", "method": "Detector",
+                         "actual": st.column_config.NumberColumn("Actual", format="%.2f"),
+                         "baseline": st.column_config.NumberColumn("Expected", format="%.2f"),
+                         "deviation_pct": st.column_config.NumberColumn("vs expected", format="%+.1f%%"),
+                         "score": st.column_config.NumberColumn("Score", format="%+.1f"),
+                         "severity": "Severity",
+                         "harmful": st.column_config.CheckboxColumn("Bad direction")})
+        st.download_button("Download CSV", show.to_csv(index=False), "anomalies.csv", "text/csv")
+    ui.footer()
 
-# ------------------------------------------------------------------ Insights
-elif page == "Insights":
-    st.title("Insights")
-    st.caption("One explanation per anomalous day. Every statement is computed from the data; "
-               "causes are suggestions to check, never conclusions.")
-    if not insights:
-        st.info("No anomalies in this date range.")
-        st.stop()
 
-    c1, c2 = st.columns([1, 1])
-    order = c1.radio("Sort by", ["Severity", "Date"], horizontal=True)
-    only_bad = c2.toggle("Only bad-direction moves", value=True)
-    pool = [i for i in insights if i["harmful"] or not only_bad]
+def insights_page():
+    ui.hero("Explanations", "Insight briefs",
+            "One brief per anomalous day: what changed, what moved with it and where to look next. "
+            "Every statement comes from the data; possible causes are suggestions, never conclusions.")
+    if not INSIGHTS:
+        st.info("No anomalies in this period.")
+        return
+
+    c1, c2, c3 = st.columns([3, 1.1, 1.1], vertical_alignment="bottom")
+    with c2:
+        order = st.segmented_control("Sort", ["Severity", "Date"], default="Severity") or "Severity"
+    with c3:
+        only_bad = st.toggle("Bad-direction only", value=True)
+    pool = [i for i in INSIGHTS if i["harmful"] or not only_bad]
     pool = sorted(pool, key=(lambda i: -i["max_abs_score"]) if order == "Severity" else (lambda i: i["day"]),
                   reverse=order == "Date")
     if not pool:
         st.info("Nothing matches these filters.")
-        st.stop()
-    pick = st.selectbox("Anomalous day", pool,
-                        format_func=lambda i: f"{i['day']} · {i['severity']} · {i['headline']}")
+        return
+    with c1:
+        pick = st.selectbox("Day", pool, format_func=lambda i: f"{i['day']} · {i['severity']} · {i['headline']}")
 
-    st.subheader(f"{pick['day']} ({pick['weekday']}): {pick['headline']}")
-    a, b = st.columns([3, 2])
-    a.markdown(f"**Severity:** {SEVERITY_ICON[pick['severity']]} (score {pick['max_abs_score']:.1f})  \n"
-               f"**Detected by:** {', '.join(METHOD_NAMES[m] for m in pick['methods'])}")
-    if pick["calendar"]:
-        b.info(f"📅 {pick['calendar']}")
-
-    st.markdown("#### What changed")
-    for c in pick["what_changed"]:
-        st.markdown(f"- {c['text']}")
-    for o in pick["observations"]:
-        st.markdown(f"- _{o}_")
-
-    if pick["category_drivers"]:
-        drivers = pd.DataFrame(pick["category_drivers"])
-        unit = "orders" if pick["lead_metric"] == "orders" else "revenue (R$)"
-        fig = go.Figure(go.Bar(
-            x=drivers["change"], y=drivers["category"].str.replace("_", " "), orientation="h",
-            marker=dict(color=[BLUE if v >= 0 else RED for v in drivers["change"]], cornerradius=4),
-            customdata=drivers[["actual", "baseline"]],
-            hovertemplate="%{y}<br>Change: %{x:+,.0f}<br>Actual %{customdata[0]:,.0f} vs "
-                          "expected %{customdata[1]:,.0f}<extra></extra>"))
-        fig.update_yaxes(autorange="reversed")
-        st.markdown(f"#### Categories that moved most ({unit}, vs. same weekday last 4 weeks)")
-        st.plotly_chart(style(fig, 220), use_container_width=True)
-
-    st.markdown("#### Possible areas to investigate")
-    st.markdown("\n".join(f"- {x}" for x in pick["investigate"]))
-    st.caption(f"⚠️ {pick['disclaimer']}")
-
-    st.markdown("#### Context")
-    m = pick["lead_metric"]
     d = pd.Timestamp(pick["day"])
-    window = daily_all[daily_all["day"].between(d - pd.Timedelta(days=45), d + pd.Timedelta(days=14))]
-    st.plotly_chart(kpi_chart(window, anomalies_all, m, 320), use_container_width=True)
+    with ui.card("brief"):
+        methods = " · ".join(METHOD_NAMES[m] for m in pick["methods"])
+        st.markdown(f'{ui.pill(pick["severity"])} <span class="meta">&nbsp; {d:%A, %d %B %Y} · score '
+                    f'{pick["max_abs_score"]:.1f} · detected by {ui.esc(methods)}</span>'
+                    f'<div class="big-headline">{ui.esc(pick["headline"])}</div>', unsafe_allow_html=True)
+        if pick["calendar"]:
+            st.markdown(f'<div class="banner">◆ &nbsp;{ui.esc(pick["calendar"])}</div>', unsafe_allow_html=True)
 
-# ------------------------------------------------------------------ Model evaluation
-else:
-    st.title("Model evaluation")
-    if evaluation is None:
+    left, right = st.columns([1.15, 1], gap="medium")
+    with left, ui.card("changed"):
+        ui.card_header("What changed", f"Compared with a typical {d:%A} over the previous four weeks")
+        rows = []
+        for c in pick["what_changed"]:
+            cls = "bad" if c["harmful"] and METRICS[c["metric"]] != "both" else \
+                ("neutral" if METRICS[c["metric"]] == "both" else "good")
+            arrow = "▲" if c["direction"] == "up" else "▼"
+            chg = change_text(c["metric"], c["actual"], c["baseline"], c["deviation_pct"]).lstrip("+-")
+            rows.append(f'<div class="chg"><div class="chg-label">{ui.esc(c["label"])}</div>'
+                        f'<div class="chg-actual">{ui.esc(fmt(c["metric"], c["actual"]))}</div>'
+                        f'<div class="chg-exp">typical {ui.esc(fmt(c["metric"], c["baseline"]))}</div>'
+                        f'<span class="chip {cls}">{arrow} {ui.esc(chg)}</span></div>')
+        st.markdown("".join(rows), unsafe_allow_html=True)
+        for o in pick["observations"]:
+            st.markdown(f'<div class="obs">{ui.esc(o)}</div>', unsafe_allow_html=True)
+
+    with right, ui.card("next"):
+        ui.card_header("Where to look next", "Possible areas to investigate, not confirmed causes")
+        st.markdown("".join(f'<span class="soft-chip">{ui.esc(x)}</span>' for x in pick["investigate"])
+                    + f'<div class="disclaimer">{ui.esc(pick["disclaimer"])}</div>', unsafe_allow_html=True)
+        if pick["category_drivers"]:
+            drivers = pd.DataFrame(pick["category_drivers"])
+            unit = "orders" if pick["lead_metric"] == "orders" else "revenue, R$"
+            st.markdown(f'<p class="card-title" style="font-size:1.15rem;margin-top:1rem">Categories that moved most</p>'
+                        f'<p class="card-sub">Change vs. normal ({unit})</p>', unsafe_allow_html=True)
+            fig = go.Figure(go.Bar(
+                x=drivers["change"], y=drivers["category"].str.replace("_", " ").str.capitalize(), orientation="h",
+                marker=dict(color=[ui.SAPPHIRE if v >= 0 else ui.GOLD for v in drivers["change"]], cornerradius=4),
+                text=[f"{v:+,.0f}" for v in drivers["change"]], textposition="outside",
+                textfont=dict(color=ui.INK2, size=11), customdata=drivers[["actual", "baseline"]],
+                hovertemplate="%{y}<br>%{customdata[0]:,.0f} vs normal %{customdata[1]:,.0f}<extra></extra>"))
+            fig.update_yaxes(autorange="reversed")
+            lo, hi = drivers["change"].min(), drivers["change"].max()
+            fig.update_xaxes(range=[min(0, lo * 1.4), max(0, hi * 1.4)], showticklabels=False)
+            st.plotly_chart(ui.style_fig(fig, 190, legend=False), width="stretch", config=CHART_CONFIG)
+
+    with ui.card("context"):
+        m = pick["lead_metric"]
+        ui.card_header(f"{LABELS[m]} around this day", "Six weeks before and two weeks after")
+        st.plotly_chart(kpi_chart(m, d - pd.Timedelta(days=42), d + pd.Timedelta(days=14), 340, highlight=d),
+                        width="stretch", config=CHART_CONFIG)
+    ui.footer()
+
+
+def evaluation_page():
+    ui.hero("Validation", "How accurate is it?",
+            "Real data has no answer key, so the detectors were tested on synthetic data shaped like Olist "
+            "(same growth, weekly cycle and noise) with anomalies planted on known dates.")
+    if EVALUATION is None:
         st.warning("Run `python -m src.evaluate` first.")
-        st.stop()
-    st.markdown(
-        "Real data has no labels, so accuracy is measured on **synthetic data shaped like Olist** "
-        "(trend, weekly + yearly cycles, noise matched to the real series) with **36 injected anomalies** "
-        "per dataset: order spikes and drops, cancellation spikes, multi-day late-delivery runs, review "
-        "drops and basket-value shifts.  \n"
-        "**Protocol:** chronological 60/40 split · models fitted on the first 60% only · scored on the last "
-        "40% · thresholds chosen on the training period · averaged over 10 random datasets.")
+        return
 
-    summary = pd.DataFrame(evaluation["summary"])
-    level = st.radio("Scoring level", ["day", "pair"], horizontal=True, format_func=lambda x: {
-        "day": "Day level: was the anomalous day alerted?",
-        "pair": "Metric level: was the right metric flagged on that day?"}[x])
-    s = summary[summary["level"] == level].set_index("method").loc[
-        ["zscore", "seasonal", "isolation_forest", "combined"]]
+    with ui.card("protocol"):
+        ui.card_header("Test protocol", "Built to avoid the usual ways evaluations flatter a model")
+        st.markdown(
+            '<div class="stat-row">'
+            '<div class="stat"><b>10</b><span>random datasets, results averaged</span></div>'
+            '<div class="stat"><b>36</b><span>planted anomalies each, 7 types</span></div>'
+            '<div class="stat"><b>60 / 40</b><span>chronological train / test split</span></div>'
+            '<div class="stat"><b>0</b><span>thresholds tuned on test data</span></div></div>',
+            unsafe_allow_html=True)
 
-    short = {"zscore": "Z-score (baseline)", "seasonal": "Seasonal", "isolation_forest": "Isolation Forest",
-             "combined": "Seasonal + IF"}
-    cols = st.columns(4, border=True)
-    for col, (method, row) in zip(cols, s.iterrows()):
-        col.metric(short[method], f"F1 {row['f1']:.2f}")
-        col.caption(f"precision {row['precision']:.2f}  \nrecall {row['recall']:.2f}  \n"
-                    f"false alarms {row['fpr'] * 100:.1f}%")
+    summary = pd.DataFrame(EVALUATION["summary"])
+    level = st.segmented_control("Scoring level", ["Day", "Metric"], default="Day",
+                                 help="Day: was the anomalous day alerted? Metric: was the right KPI flagged?") or "Day"
+    s = summary[summary["level"] == level.lower().replace("metric", "pair")].set_index("method") \
+        .loc[["zscore", "seasonal", "isolation_forest", "combined"]]
 
-    fig = go.Figure()
-    for name, color in [("precision", BLUE), ("recall", ORANGE), ("f1", AQUA)]:
-        fig.add_bar(x=s["method_name"], y=s[name], name=name.upper() if name == "f1" else name.capitalize(),
-                    marker=dict(color=color, cornerradius=4),
-                    error_y=dict(type="data", array=s[f"{name}_std"], color=AXIS, thickness=1.5),
-                    hovertemplate="%{x}<br>" + name + ": %{y:.3f}<extra></extra>")
-    fig.update_layout(barmode="group", bargap=0.25, bargroupgap=0.08)
-    fig.update_yaxes(range=[0, 1.05])
-    st.plotly_chart(style(fig, 360, "Test-period scores (error bars = std over 10 datasets)"),
-                    use_container_width=True)
+    cards = []
+    for method, row in s.iterrows():
+        main = method == "seasonal"
+        cards.append(
+            f'<div class="method{" main" if main else ""}">{"<span class=tag>Main detector</span>" if main else ""}'
+            f'<div class="method-name">{ui.esc(METHOD_NAMES[method])}{" (baseline)" if method == "zscore" else ""}</div>'
+            f'<div class="method-f1">{row["f1"]:.2f}<small>F1</small></div>'
+            f'<div class="method-stats"><span>Precision {row["precision"]:.2f}</span>'
+            f'<span>Recall {row["recall"]:.2f}</span><span>False alarms {row["fpr"] * 100:.1f}%</span></div></div>')
+    st.markdown(f'<div class="method-grid">{"".join(cards)}</div>', unsafe_allow_html=True)
 
-    fpr = s["fpr"].mul(100).round(1)
-    st.caption("False-alarm rate (share of normal days/metrics flagged): "
-               + " · ".join(f"{s.loc[m, 'method_name']} {fpr[m]}%" for m in s.index))
+    with ui.card("scores"):
+        ui.card_header("Test-period scores", "Mean of 10 datasets · whiskers show ± one standard deviation")
+        fig = go.Figure()
+        for name, color in [("precision", ui.SAPPHIRE), ("recall", ui.GOLD), ("f1", ui.JADE)]:
+            fig.add_bar(x=[METHOD_NAMES[m] for m in s.index], y=s[name], name="F1" if name == "f1" else name.capitalize(),
+                        marker=dict(color=color, cornerradius=4, line=dict(color="#FFFFFF", width=2)),
+                        error_y=dict(type="data", array=s[f"{name}_std"], color=ui.INK3, thickness=1.2, width=4),
+                        hovertemplate="%{x}<br>" + name + " %{y:.3f}<extra></extra>")
+        fig.update_layout(barmode="group", bargap=0.32, bargroupgap=0.06)
+        fig.update_yaxes(range=[0, 1.02], tickformat=".1f")
+        st.plotly_chart(ui.style_fig(fig, 360), width="stretch", config=CHART_CONFIG)
 
-    left = right = st  # stacked: the heatmap needs the full width to stay readable
-    rt = pd.DataFrame(evaluation["recall_by_type"]).set_index("type")
-    rt = rt.rename(columns=short)
-    rt.index = rt.index.str.replace("_", " ")
-    heat = go.Figure(go.Heatmap(
-        z=rt.values, x=rt.columns, y=rt.index, colorscale=[[0, "#ffffff"], [0.5, "#84b9f3"], [1, "#1757ac"]],
-        zmin=0, zmax=1, text=rt.map(lambda v: f"{v:.0%}").values, texttemplate="%{text}",
-        hovertemplate="%{y} · %{x}: %{z:.0%} of events caught<extra></extra>", xgap=2, ygap=2,
-        colorbar=dict(title="caught", tickformat=".0%")))
-    left.plotly_chart(style(heat, 360, "Share of events caught, by anomaly type"), use_container_width=True)
+    c1, c2 = st.columns([1.2, 1], gap="medium")
+    with c1, ui.card("types"):
+        ui.card_header("Catch rate by anomaly type", "Share of planted events detected in the test period")
+        rt = pd.DataFrame(EVALUATION["recall_by_type"]).set_index("type")[["zscore", "seasonal", "isolation_forest",
+                                                                         "combined"]]
+        rt.columns = ["Z-score", "Seasonal", "Isolation<br>Forest", "Combined"]
+        rt.index = rt.index.str.replace("_", " ").str.capitalize()
+        heat = go.Figure(go.Heatmap(
+            z=rt.values, x=rt.columns, y=rt.index, zmin=0, zmax=1, xgap=3, ygap=3, showscale=False,
+            colorscale=[[0, "#FBF8F2"], [0.5, "#E3CFA6"], [1, "#B48A45"]],
+            text=rt.map(lambda v: f"{v:.0%}").values, texttemplate="%{text}",
+            textfont=dict(color=ui.INK, size=12),
+            hovertemplate="%{y} · %{x}: %{z:.0%} caught<extra></extra>"))
+        heat = ui.style_fig(heat, 340, legend=False)
+        heat.update_xaxes(side="top", ticks="", tickangle=0, tickfont=dict(size=10.5, color=ui.INK2), linecolor="rgba(0,0,0,0)")
+        heat.update_yaxes(autorange="reversed", tickfont=dict(color=ui.INK2))
+        st.plotly_chart(heat, width="stretch", config=CHART_CONFIG)
 
-    sweep = pd.DataFrame(evaluation["threshold_sweep_train"])
-    sw = go.Figure()
-    for name, color in [("precision", BLUE), ("recall", ORANGE), ("f1", AQUA)]:
-        sw.add_scatter(x=sweep["threshold"], y=sweep[name], name=name.upper() if name == "f1" else name.capitalize(),
-                       mode="lines+markers", line=dict(color=color, width=2), marker=dict(size=8))
-    sw.add_vline(x=3.5, line=dict(color=INK2, dash="dot", width=1.5),
-                 annotation_text="chosen: 3.5", annotation_position="bottom right")
-    sw.update_layout(hovermode="x unified")
-    sw.update_xaxes(title="seasonal score threshold")
-    right.plotly_chart(style(sw, 360, "Threshold choice (training period only)"), use_container_width=True)
+    with c2, ui.card("sweep"):
+        ui.card_header("Choosing the threshold", "Seasonal detector, training period only")
+        sweep = pd.DataFrame(EVALUATION["threshold_sweep_train"])
+        sw = go.Figure()
+        for name, color in [("precision", ui.SAPPHIRE), ("recall", ui.GOLD), ("f1", ui.JADE)]:
+            sw.add_scatter(x=sweep["threshold"], y=sweep[name], name="F1" if name == "f1" else name.capitalize(),
+                           mode="lines+markers", line=dict(color=color, width=2),
+                           marker=dict(size=8, line=dict(color="#FFFFFF", width=2)))
+        sw.add_vline(x=SEASONAL_THRESHOLD, line=dict(color=ui.CHAMPAGNE, dash="dot", width=1.2),
+                     annotation_text="chosen 3.5", annotation_position="bottom right",
+                     annotation_font=dict(color=ui.CHAMPAGNE, size=11))
+        sw.update_layout(hovermode="x unified")
+        sw.update_xaxes(title=dict(text="score threshold", font=dict(color=ui.INK3, size=11)))
+        st.plotly_chart(ui.style_fig(sw, 340), width="stretch", config=CHART_CONFIG)
 
-    st.markdown("""
-**How to read this**
-- The naive **z-score** compares every day with one global average, so the platform's growth and its weekly
-  cycle produce false alarms and it misses every order drop.
-- The **seasonal robust score** compares each day with the same weekday over the last 4 weeks, which removes
-  most false alarms. It is the main detector.
-- **Isolation Forest** looks at all metrics together. It catches moderate order drops (orders, revenue and new
-  customers falling at once) that no single metric flags strongly, but it adds false alarms.
-- **Limitation:** the synthetic data is an approximation. These numbers show how the methods compare, not
-  guaranteed accuracy on live data.
-""")
-    with st.expander("Table view"):
-        st.dataframe(summary.drop(columns="method"), hide_index=True, use_container_width=True)
+    with ui.card("read"):
+        ui.card_header("Reading the results")
+        st.markdown(
+            "- **Global z-score** compares every day with one average, so business growth and the weekly cycle "
+            "become false alarms, and it misses every order drop.\n"
+            "- **Seasonal robust score** compares each day with the same weekday in recent weeks. It has the best "
+            "F1 and the fewest false alarms, so it drives the alerts.\n"
+            "- **Isolation Forest** reads all KPIs together. It catches moderate drops that move several KPIs at "
+            "once, at the cost of more false alarms.\n"
+            "- **Limitation:** synthetic data approximates reality. These numbers compare methods; they do not "
+            "guarantee accuracy on live data.")
+        with st.expander("Table view"):
+            st.dataframe(summary.drop(columns="method"), hide_index=True, width="stretch")
+    ui.footer()
+
+
+nav = st.navigation([
+    st.Page(overview, title="Overview", default=True),
+    st.Page(anomalies_page, title="Anomalies", url_path="anomalies"),
+    st.Page(insights_page, title="Insights", url_path="insights"),
+    st.Page(evaluation_page, title="Model evaluation", url_path="evaluation"),
+], position="top")
+nav.run()

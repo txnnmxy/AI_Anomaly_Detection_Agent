@@ -62,7 +62,7 @@ def robust_scores(s: pd.Series, metric: str, weeks: int = 4, scale_window: int =
     rel = REL_SCALE_FLOOR * base.abs() if metric in LEVEL_METRICS else 0.0
     floor = np.maximum(rel, ABS_SCALE_FLOOR.get(metric, 1e-6))
     scale = np.maximum(scale, floor)
-    return pd.DataFrame({"baseline": base, "residual": resid, "score": resid / scale})
+    return pd.DataFrame({"baseline": base, "residual": resid, "scale": scale, "score": resid / scale})
 
 
 # ---------------------------------------------------------------- helpers
