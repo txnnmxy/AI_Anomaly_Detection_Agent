@@ -29,7 +29,10 @@ ABS_SCALE_FLOOR = {
     "avg_review_score": 0.08,     # stars
     "late_delivery_rate": 2.0,    # percentage points
 }
-REL_SCALE_FLOOR = 0.05  # scale is at least 5% of the baseline level
+REL_SCALE_FLOOR = 0.05  # scale is at least 5% of the baseline level...
+# ...but only for level metrics. Rates and scores are bounded (a review score of 4.1
+# moving 5% = 0.2 stars is already a big move), so they use the absolute floor only.
+LEVEL_METRICS = {"orders", "revenue", "avg_order_value", "new_customers"}
 
 SEVERITY_BINS = [(15, "Critical"), (8, "High"), (5, "Medium"), (0, "Low")]
 
@@ -56,7 +59,8 @@ def robust_scores(s: pd.Series, metric: str, weeks: int = 4, scale_window: int =
     # MAD of *past* residuals only (shift(1)) so today's value can't hide itself
     mad = resid.abs().shift(1).rolling(scale_window, min_periods=21).median()
     scale = MAD_TO_STD * mad
-    floor = np.maximum(REL_SCALE_FLOOR * base.abs(), ABS_SCALE_FLOOR.get(metric, 1e-6))
+    rel = REL_SCALE_FLOOR * base.abs() if metric in LEVEL_METRICS else 0.0
+    floor = np.maximum(rel, ABS_SCALE_FLOOR.get(metric, 1e-6))
     scale = np.maximum(scale, floor)
     return pd.DataFrame({"baseline": base, "residual": resid, "score": resid / scale})
 
@@ -117,8 +121,9 @@ def score_matrix(df: pd.DataFrame, metrics: dict[str, str]) -> pd.DataFrame:
 
 
 def detect_isolation_forest(df: pd.DataFrame, metrics: dict[str, str], train_mask: pd.Series,
-                            train_quantile: float = 0.98, seed: int = 42) -> pd.DataFrame:
-    """Fit on the training period only; threshold = high quantile of training scores."""
+                            train_quantile: float = 0.90, seed: int = 42) -> pd.DataFrame:
+    """Fit on the training period only; threshold = high quantile of training scores.
+    0.90 gave the best F1 on the training period (see src/evaluate.py, if_quantile_sweep)."""
     X = score_matrix(df, metrics)
     usable = X.notna().all(axis=1)
     model = IsolationForest(n_estimators=300, random_state=seed)
@@ -136,7 +141,7 @@ def detect_isolation_forest(df: pd.DataFrame, metrics: dict[str, str], train_mas
         rows.append({
             "day": df.loc[i, "day"], "metric": top, "method": "isolation_forest",
             "actual": df.loc[i, top], "baseline": r.loc[i, "baseline"],
-            "score": round(float(X.loc[i, top]), 2),
+            "score": round(float(r.loc[i, "score"]), 2),  # unclipped, for reporting
             "if_score": round(float(anomaly_score[i]), 4),
         })
     out = pd.DataFrame(rows)
