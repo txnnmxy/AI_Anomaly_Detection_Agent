@@ -52,6 +52,17 @@ def test_several_rows_per_day_are_combined():
     assert any("combined" in n for n in notes)
 
 
+def test_only_real_date_columns_are_offered():
+    df = store_csv()
+    assert upload.date_columns(df) == ["Order Date"]      # not 'Total Sales' ("28,000") or numbers
+
+
+def test_choosing_a_non_date_column_gives_a_clear_error():
+    df = store_csv()
+    with pytest.raises(ValueError, match="doesn't look like a date column"):
+        upload.prepare(df, "Total Sales", upload.default_specs(df, "Order Date"))
+
+
 def test_too_little_data_gives_a_clear_error():
     df = store_csv(n=30)
     with pytest.raises(ValueError, match="at least 60 days"):

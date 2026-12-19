@@ -51,6 +51,15 @@ def guess_date_column(df: pd.DataFrame) -> str | None:
     return None
 
 
+def date_columns(df: pd.DataFrame, min_share: float = 0.5) -> list[str]:
+    """Columns that mostly contain dates, best guess first. Numeric columns never count:
+    plain numbers like 20250131 or 45000 parse as dates far too easily."""
+    found = [c for c in df.columns if not pd.api.types.is_numeric_dtype(df[c])
+             and parse_dates(df[c]).notna().mean() >= min_share]
+    guess = guess_date_column(df)
+    return sorted(found, key=lambda c: c != guess)
+
+
 def parse_dates(s: pd.Series) -> pd.Series:
     """Parse dates with ONE day/month order for the whole column.
 
@@ -128,8 +137,9 @@ def prepare(df: pd.DataFrame, date_col: str, specs: pd.DataFrame, missing_as_zer
 
     days = parse_dates(df[date_col])
     bad_dates = days.isna().sum()
-    if days.notna().sum() == 0:
-        raise ValueError(f"Couldn't read any dates in '{date_col}'.")
+    if days.notna().mean() < 0.5:
+        raise ValueError(f"'{date_col}' doesn't look like a date column. Choose the column that holds dates "
+                         f"(e.g. 2025-01-31 or 31/01/2025).")
     if bad_dates:
         notes.append(f"Skipped {bad_dates:,} rows with an unreadable date.")
     data = pd.DataFrame({"day": days.dt.normalize()})

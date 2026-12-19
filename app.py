@@ -566,9 +566,12 @@ def upload_page():
         ui.card_header("2 · Map your columns", f"{source} · {len(raw):,} rows · {raw.shape[1]} columns")
         with st.expander("Preview the file"):
             st.dataframe(raw.head(10), hide_index=True, width="stretch")
-        guess = upload.guess_date_column(raw)
-        cols = list(raw.columns)
-        date_col = st.selectbox("Date column", cols, index=cols.index(guess) if guess in cols else 0)
+        cols = upload.date_columns(raw)
+        if not cols:
+            st.error("No column with dates was found. The file needs one column like 2025-01-31 or 31/01/2025.")
+            return
+        date_col = st.selectbox("Date column", cols, index=0,
+                                help="Only columns that contain dates are listed")
         specs = upload.default_specs(raw, date_col)
         if specs.empty:
             st.error("No numeric columns found besides the date column.")
