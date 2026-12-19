@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.env
+# Raw Kaggle files are large; see README for how to download them
+data/raw/
+data/*.db
+# Personal files, not part of the project
+Tanmay_Pagare_Resume*
+PROGRESS.md
