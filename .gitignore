@@ -9,3 +9,5 @@ data/*.db
 # Personal files, not part of the project
 Tanmay_Pagare_Resume*
 PROGRESS.md
+INTERVIEW_PREP.md
+.claude/
