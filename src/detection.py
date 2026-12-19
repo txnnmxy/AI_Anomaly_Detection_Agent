@@ -30,9 +30,10 @@ ABS_SCALE_FLOOR = {
     "late_delivery_rate": 2.0,    # percentage points
 }
 REL_SCALE_FLOOR = 0.05  # scale is at least 5% of the baseline level...
-# ...but only for level metrics. Rates and scores are bounded (a review score of 4.1
-# moving 5% = 0.2 stars is already a big move), so they use the absolute floor only.
-LEVEL_METRICS = {"orders", "revenue", "avg_order_value", "new_customers"}
+# ...but not for rates and scores. They are bounded (a review score of 4.1 moving 5% =
+# 0.2 stars is already a big move), so they use the absolute floor only. Unknown
+# (user-uploaded) metrics are treated as levels, the safer default.
+BOUNDED_METRICS = {"cancel_rate", "late_delivery_rate", "avg_review_score"}
 
 SEVERITY_BINS = [(15, "Critical"), (8, "High"), (5, "Medium"), (0, "Low")]
 
@@ -59,7 +60,7 @@ def robust_scores(s: pd.Series, metric: str, weeks: int = 4, scale_window: int =
     # MAD of *past* residuals only (shift(1)) so today's value can't hide itself
     mad = resid.abs().shift(1).rolling(scale_window, min_periods=21).median()
     scale = MAD_TO_STD * mad
-    rel = REL_SCALE_FLOOR * base.abs() if metric in LEVEL_METRICS else 0.0
+    rel = 0.0 if metric in BOUNDED_METRICS else REL_SCALE_FLOOR * base.abs()
     floor = np.maximum(rel, ABS_SCALE_FLOOR.get(metric, 1e-6))
     scale = np.maximum(scale, floor)
     return pd.DataFrame({"baseline": base, "residual": resid, "scale": scale, "score": resid / scale})

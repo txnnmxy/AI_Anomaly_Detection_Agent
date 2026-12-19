@@ -2917,7 +2917,11 @@
     ],
     "category_drivers": [],
     "calendar": null,
-    "investigate": [],
+    "investigate": [
+      "data pipeline or tracking changes on this day",
+      "campaigns, releases or price changes",
+      "external events"
+    ],
     "disclaimer": "Possible areas to investigate (not confirmed). The data shows when and how much, not why."
   },
   {
@@ -2951,7 +2955,11 @@
     ],
     "category_drivers": [],
     "calendar": "Falls within the pre-Christmas shopping period.",
-    "investigate": [],
+    "investigate": [
+      "data pipeline or tracking changes on this day",
+      "campaigns, releases or price changes",
+      "external events"
+    ],
     "disclaimer": "Possible areas to investigate (not confirmed). The data shows when and how much, not why."
   },
   {
@@ -3218,7 +3226,11 @@
     ],
     "category_drivers": [],
     "calendar": null,
-    "investigate": [],
+    "investigate": [
+      "data pipeline or tracking changes on this day",
+      "campaigns, releases or price changes",
+      "external events"
+    ],
     "disclaimer": "Possible areas to investigate (not confirmed). The data shows when and how much, not why."
   }
 ]

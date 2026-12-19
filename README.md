@@ -76,6 +76,23 @@ calendar event (Black Friday, Carnival, Mother's Day, the truckers' strike). Pos
 listed as *areas to investigate (not confirmed)*. The tests check that no explanation says
 "because" or "caused by".
 
+## Analyse your own data
+
+The **Upload data** page runs the same detectors on any CSV of daily metrics: a Shopify
+export, an app's sign-ups, a support team's ticket counts.
+
+1. Upload a CSV with a date column and numeric columns (60+ days), or try the built-in sample store.
+2. Map the columns. Known KPIs (orders, revenue, ratings, …) are recognised automatically, and any
+   other number is monitored as a custom metric. For each one, choose whether it's bad when it
+   rises or when it falls.
+3. Pick a sensitivity and currency, then get the anomaly chart, ranked unusual days, an insight
+   brief for each day, and a downloadable results CSV.
+
+It handles messy real-world files: `;` or `,` separators, `31/01/2025` or `01/31/2025` dates
+(one day/month order per column, inferred from the values), numbers like `1,234` or `₹500`,
+several rows per day (combined automatically) and missing days. Files are processed in memory
+and never stored.
+
 ## How accuracy is measured
 
 Real data has no labels, so `synthetic.py` simulates Olist-like data (trend, weekly and yearly
@@ -125,9 +142,10 @@ works without downloading the raw data.
 
 ```
 sql/            daily_kpis.sql, daily_category_revenue.sql
-src/            config, load_data, kpis, detection, synthetic, evaluate, explain, pipeline
-app.py          Streamlit dashboard (4 pages)
-tests/          KPI maths, detector behaviour, explanation wording
+src/            config, load_data, kpis, detection, synthetic, evaluate, explain, pipeline,
+                upload (bring-your-own-data), ui (dashboard design system)
+app.py          Streamlit dashboard (5 pages)
+tests/          KPI maths, detector behaviour, explanation wording, upload parsing
 reports/        evaluation results (CSV + JSON)
 data/processed/ daily KPIs, anomalies.csv, insights.json
 ```

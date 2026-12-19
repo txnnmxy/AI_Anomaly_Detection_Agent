@@ -7,5 +7,8 @@ textColor = "#1C1A17"
 borderColor = "#E8E3D9"
 baseRadius = "12px"
 
+[server]
+maxUploadSize = 50
+
 [browser]
 gatherUsageStats = false

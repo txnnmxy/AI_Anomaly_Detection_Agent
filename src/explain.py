@@ -66,17 +66,18 @@ COHORT_METRICS = {"late_delivery_rate", "avg_review_score"}
 DISCLAIMER = "Possible areas to investigate (not confirmed). The data shows when and how much, not why."
 
 
-def fmt(metric: str, value: float) -> str:
+def fmt(metric: str, value: float, currency: str = "R$") -> str:
     if pd.isna(value):
         return "n/a"
     unit = UNITS.get(metric, "")
     if unit == "R$":
-        return f"R$ {value:,.0f}" if abs(value) >= 1000 else f"R$ {value:,.2f}"
+        sym = f"{currency} " if len(currency) > 1 else currency
+        return f"{sym}{value:,.0f}" if abs(value) >= 1000 else f"{sym}{value:,.2f}"
     if metric == "avg_review_score":
         return f"{value:.2f}{unit}"
     if unit == "%":
         return f"{value:.1f}%"
-    return f"{value:,.0f}"
+    return f"{value:,.0f}" if abs(value) >= 100 or float(value).is_integer() else f"{value:,.2f}"
 
 
 def change_text(metric: str, actual: float, baseline: float, pct: float) -> str:
@@ -132,27 +133,31 @@ def category_drivers(day: pd.Timestamp, cat: pd.DataFrame, value: str = "revenue
     return rows
 
 
-def explain_day(day: pd.Timestamp, flags: pd.DataFrame, cat: pd.DataFrame | None = None) -> dict:
-    """One insight for one day. `flags` = all detector rows for that day."""
+def explain_day(day: pd.Timestamp, flags: pd.DataFrame, cat: pd.DataFrame | None = None,
+                labels: dict | None = None, use_calendar: bool = True, currency: str = "R$") -> dict:
+    """One insight for one day. `flags` = all detector rows for that day.
+    `labels` names extra (user-uploaded) metrics; `use_calendar` adds the Brazil/Olist calendar notes."""
+    names = {**LABELS, **(labels or {})}
     seasonal = flags[flags["method"] == "seasonal"]
     primary = seasonal if not seasonal.empty else flags
     primary = primary.reindex(primary["score"].abs().sort_values(ascending=False).index)
 
     changes = []
     for r in primary.drop_duplicates("metric").itertuples():
+        label = names.get(r.metric, str(r.metric).replace("_", " ").capitalize())
         changes.append({
-            "metric": r.metric, "label": LABELS[r.metric], "actual": r.actual, "baseline": r.baseline,
+            "metric": r.metric, "label": label, "actual": r.actual, "baseline": r.baseline,
             "deviation_pct": r.deviation_pct, "score": r.score, "direction": r.direction,
             "severity": r.severity, "harmful": bool(r.harmful),
-            "text": (f"{LABELS[r.metric]}: {fmt(r.metric, r.actual)} vs. a typical "
-                     f"{fmt(r.metric, r.baseline)} for a {day.day_name()} "
+            "text": (f"{label}: {fmt(r.metric, r.actual, currency)} vs. a typical "
+                     f"{fmt(r.metric, r.baseline, currency)} for a {day.day_name()} "
                      f"({change_text(r.metric, r.actual, r.baseline, r.deviation_pct)}, "
                      f"score {r.score:+.1f})."),
         })
     # lead = highest-priority metric among those within 80% of the strongest score
     top_score = max(abs(c["score"]) for c in changes)
     strong = [c for c in changes if abs(c["score"]) >= 0.8 * top_score]
-    lead = min(strong, key=lambda c: PRIORITY.index(c["metric"]))
+    lead = min(strong, key=lambda c: PRIORITY.index(c["metric"]) if c["metric"] in PRIORITY else len(PRIORITY))
 
     methods = sorted(flags["method"].unique())
     multivariate = "isolation_forest" in methods
@@ -200,16 +205,18 @@ def explain_day(day: pd.Timestamp, flags: pd.DataFrame, cat: pd.DataFrame | None
         "what_changed": changes,
         "observations": hints,
         "category_drivers": drivers,
-        "calendar": calendar_note(day),
-        "investigate": investigate[:6],
+        "calendar": calendar_note(day) if use_calendar else None,
+        "investigate": investigate[:6] or ["data pipeline or tracking changes on this day",
+                                           "campaigns, releases or price changes", "external events"],
         "disclaimer": DISCLAIMER,
     }
 
 
-def explain_all(anomalies: pd.DataFrame, cat: pd.DataFrame | None = None) -> list[dict]:
+def explain_all(anomalies: pd.DataFrame, cat: pd.DataFrame | None = None, labels: dict | None = None,
+                use_calendar: bool = True, currency: str = "R$") -> list[dict]:
     """One insight per anomalous day, most severe first."""
     if anomalies.empty:
         return []
     alerting = anomalies[anomalies["method"].isin(["seasonal", "isolation_forest"])]
-    insights = [explain_day(day, g, cat) for day, g in alerting.groupby("day")]
+    insights = [explain_day(day, g, cat, labels, use_calendar, currency) for day, g in alerting.groupby("day")]
     return sorted(insights, key=lambda x: x["max_abs_score"], reverse=True)
