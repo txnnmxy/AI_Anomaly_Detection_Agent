@@ -5,6 +5,9 @@ accurate the detection is. Built on ~100k real orders from the
 [Olist Brazilian E-Commerce dataset](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce)
 (Feb 2017 – Aug 2018).
 
+**▶ Live demo: [tanmay-kpi-anomaly.streamlit.app](https://tanmay-kpi-anomaly.streamlit.app)**
+(if it's asleep, click "wake up" and give it ~30 seconds)
+
 **Stack:** SQL (SQLite) · Python (pandas, NumPy, scikit-learn) · Streamlit · Plotly · pytest
 
 ## Results at a glance
