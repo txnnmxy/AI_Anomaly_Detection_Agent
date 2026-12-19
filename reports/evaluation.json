@@ -1,0 +1,241 @@
+{
+  "protocol": "chronological 60/40 split, scored on test period, mean of 10 synthetic datasets",
+  "summary": [
+    {
+      "level": "day",
+      "method": "combined",
+      "precision": 0.66,
+      "recall": 0.778,
+      "f1": 0.709,
+      "fpr": 0.049,
+      "precision_std": 0.087,
+      "recall_std": 0.112,
+      "f1_std": 0.081,
+      "fpr_std": 0.019,
+      "method_name": "Seasonal + Isolation Forest"
+    },
+    {
+      "level": "day",
+      "method": "isolation_forest",
+      "precision": 0.665,
+      "recall": 0.6,
+      "f1": 0.623,
+      "fpr": 0.037,
+      "precision_std": 0.121,
+      "recall_std": 0.131,
+      "f1_std": 0.109,
+      "fpr_std": 0.019,
+      "method_name": "Isolation Forest"
+    },
+    {
+      "level": "day",
+      "method": "seasonal",
+      "precision": 0.806,
+      "recall": 0.723,
+      "f1": 0.755,
+      "fpr": 0.022,
+      "precision_std": 0.085,
+      "recall_std": 0.115,
+      "f1_std": 0.069,
+      "fpr_std": 0.014,
+      "method_name": "Seasonal robust score"
+    },
+    {
+      "level": "day",
+      "method": "zscore",
+      "precision": 0.443,
+      "recall": 0.609,
+      "f1": 0.501,
+      "fpr": 0.095,
+      "precision_std": 0.104,
+      "recall_std": 0.131,
+      "f1_std": 0.073,
+      "fpr_std": 0.037,
+      "method_name": "Global z-score (baseline)"
+    },
+    {
+      "level": "pair",
+      "method": "combined",
+      "precision": 0.695,
+      "recall": 0.617,
+      "f1": 0.651,
+      "fpr": 0.007,
+      "precision_std": 0.064,
+      "recall_std": 0.078,
+      "f1_std": 0.061,
+      "fpr_std": 0.003,
+      "method_name": "Seasonal + Isolation Forest"
+    },
+    {
+      "level": "pair",
+      "method": "isolation_forest",
+      "precision": 0.646,
+      "recall": 0.336,
+      "f1": 0.439,
+      "fpr": 0.005,
+      "precision_std": 0.111,
+      "recall_std": 0.058,
+      "f1_std": 0.07,
+      "fpr_std": 0.002,
+      "method_name": "Isolation Forest"
+    },
+    {
+      "level": "pair",
+      "method": "seasonal",
+      "precision": 0.815,
+      "recall": 0.589,
+      "f1": 0.679,
+      "fpr": 0.004,
+      "precision_std": 0.066,
+      "recall_std": 0.087,
+      "f1_std": 0.064,
+      "fpr_std": 0.002,
+      "method_name": "Seasonal robust score"
+    },
+    {
+      "level": "pair",
+      "method": "zscore",
+      "precision": 0.33,
+      "recall": 0.5,
+      "f1": 0.389,
+      "fpr": 0.029,
+      "precision_std": 0.097,
+      "recall_std": 0.099,
+      "f1_std": 0.072,
+      "fpr_std": 0.012,
+      "method_name": "Global z-score (baseline)"
+    }
+  ],
+  "recall_by_type": [
+    {
+      "type": "aov_shift",
+      "zscore": 0.864,
+      "seasonal": 0.727,
+      "isolation_forest": 0.773,
+      "combined": 0.818
+    },
+    {
+      "type": "cancel_spike",
+      "zscore": 1.0,
+      "seasonal": 1.0,
+      "isolation_forest": 0.952,
+      "combined": 1.0
+    },
+    {
+      "type": "late_and_review",
+      "zscore": 0.889,
+      "seasonal": 0.944,
+      "isolation_forest": 0.889,
+      "combined": 0.944
+    },
+    {
+      "type": "late_run",
+      "zscore": 0.632,
+      "seasonal": 0.842,
+      "isolation_forest": 0.474,
+      "combined": 0.842
+    },
+    {
+      "type": "order_drop",
+      "zscore": 0.0,
+      "seasonal": 0.263,
+      "isolation_forest": 0.684,
+      "combined": 0.684
+    },
+    {
+      "type": "order_spike",
+      "zscore": 1.0,
+      "seasonal": 0.963,
+      "isolation_forest": 1.0,
+      "combined": 1.0
+    },
+    {
+      "type": "review_drop",
+      "zscore": 0.789,
+      "seasonal": 0.895,
+      "isolation_forest": 0.684,
+      "combined": 0.947
+    }
+  ],
+  "threshold_sweep_train": [
+    {
+      "threshold": 2.5,
+      "precision": 0.516,
+      "recall": 0.732,
+      "f1": 0.603,
+      "fpr": 0.022
+    },
+    {
+      "threshold": 3.0,
+      "precision": 0.693,
+      "recall": 0.639,
+      "f1": 0.661,
+      "fpr": 0.009
+    },
+    {
+      "threshold": 3.5,
+      "precision": 0.827,
+      "recall": 0.57,
+      "f1": 0.672,
+      "fpr": 0.004
+    },
+    {
+      "threshold": 4.0,
+      "precision": 0.926,
+      "recall": 0.501,
+      "f1": 0.647,
+      "fpr": 0.001
+    },
+    {
+      "threshold": 5.0,
+      "precision": 0.984,
+      "recall": 0.354,
+      "f1": 0.518,
+      "fpr": 0.0
+    },
+    {
+      "threshold": 6.0,
+      "precision": 0.992,
+      "recall": 0.236,
+      "f1": 0.378,
+      "fpr": 0.0
+    }
+  ],
+  "if_quantile_sweep_train": [
+    {
+      "train_quantile": 0.8,
+      "precision": 0.475,
+      "recall": 0.749,
+      "f1": 0.58,
+      "fpr": 0.121
+    },
+    {
+      "train_quantile": 0.85,
+      "precision": 0.562,
+      "recall": 0.665,
+      "f1": 0.608,
+      "fpr": 0.076
+    },
+    {
+      "train_quantile": 0.9,
+      "precision": 0.697,
+      "recall": 0.549,
+      "f1": 0.613,
+      "fpr": 0.035
+    },
+    {
+      "train_quantile": 0.95,
+      "precision": 0.85,
+      "recall": 0.335,
+      "f1": 0.479,
+      "fpr": 0.009
+    },
+    {
+      "train_quantile": 0.98,
+      "precision": 0.986,
+      "recall": 0.171,
+      "f1": 0.291,
+      "fpr": 0.0
+    }
+  ]
+}

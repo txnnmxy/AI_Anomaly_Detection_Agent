@@ -1,0 +1,3224 @@
+[
+  {
+    "day": "2017-11-24",
+    "weekday": "Friday",
+    "headline": "Orders spiked 664% (+3 related metrics)",
+    "lead_metric": "orders",
+    "severity": "Critical",
+    "max_abs_score": 35.79,
+    "harmful": true,
+    "methods": [
+      "isolation_forest",
+      "seasonal"
+    ],
+    "what_changed": [
+      {
+        "metric": "new_customers",
+        "label": "New customers",
+        "actual": 1143.0,
+        "baseline": 148.0,
+        "deviation_pct": 672.3,
+        "score": 35.79,
+        "direction": "up",
+        "severity": "Critical",
+        "harmful": false,
+        "text": "New customers: 1,143 vs. a typical 148 for a Friday (+672%, score +35.8)."
+      },
+      {
+        "metric": "orders",
+        "label": "Orders",
+        "actual": 1176.0,
+        "baseline": 154.0,
+        "deviation_pct": 663.6,
+        "score": 34.9,
+        "direction": "up",
+        "severity": "Critical",
+        "harmful": false,
+        "text": "Orders: 1,176 vs. a typical 154 for a Friday (+664%, score +34.9)."
+      },
+      {
+        "metric": "revenue",
+        "label": "Revenue",
+        "actual": 152653.74,
+        "baseline": 21610.815000000002,
+        "deviation_pct": 606.4,
+        "score": 26.38,
+        "direction": "up",
+        "severity": "Critical",
+        "harmful": false,
+        "text": "Revenue: R$ 152,654 vs. a typical R$ 21,611 for a Friday (+606%, score +26.4)."
+      },
+      {
+        "metric": "late_delivery_rate",
+        "label": "Late delivery rate",
+        "actual": 19.97,
+        "baseline": 7.305,
+        "deviation_pct": 173.4,
+        "score": 4.03,
+        "direction": "up",
+        "severity": "Low",
+        "harmful": true,
+        "text": "Late delivery rate: 20.0% vs. a typical 7.3% for a Friday (+12.7 pts, score +4.0)."
+      }
+    ],
+    "observations": [
+      "Revenue moved with order volume, so the change looks volume-driven rather than basket-driven.",
+      "Delivery and review metrics are measured for orders placed on this day (they are known only after delivery)."
+    ],
+    "category_drivers": [
+      {
+        "category": "bed_bath_table",
+        "actual": 157.0,
+        "baseline": 16.0,
+        "change": 141.0,
+        "share_of_total_change_pct": 13.8
+      },
+      {
+        "category": "furniture_decor",
+        "actual": 89.0,
+        "baseline": 9.5,
+        "change": 79.5,
+        "share_of_total_change_pct": 7.8
+      },
+      {
+        "category": "garden_tools",
+        "actual": 86.0,
+        "baseline": 6.5,
+        "change": 79.5,
+        "share_of_total_change_pct": 7.8
+      }
+    ],
+    "calendar": "Coincides with Black Friday.",
+    "investigate": [
+      "new campaigns or channels",
+      "seasonal demand",
+      "promotions or campaigns",
+      "fulfilment capacity for the extra volume",
+      "bot or duplicate orders",
+      "higher order volume"
+    ],
+    "disclaimer": "Possible areas to investigate (not confirmed). The data shows when and how much, not why."
+  },
+  {
+    "day": "2017-11-25",
+    "weekday": "Saturday",
+    "headline": "Orders spiked 284% (+3 related metrics)",
+    "lead_metric": "orders",
+    "severity": "High",
+    "max_abs_score": 12.68,
+    "harmful": true,
+    "methods": [
+      "isolation_forest",
+      "seasonal"
+    ],
+    "what_changed": [
+      {
+        "metric": "new_customers",
+        "label": "New customers",
+        "actual": 479.0,
+        "baseline": 126.5,
+        "deviation_pct": 278.7,
+        "score": 12.68,
+        "direction": "up",
+        "severity": "High",
+        "harmful": false,
+        "text": "New customers: 479 vs. a typical 126 for a Saturday (+279%, score +12.7)."
+      },
+      {
+        "metric": "orders",
+        "label": "Orders",
+        "actual": 499.0,
+        "baseline": 130.0,
+        "deviation_pct": 283.8,
+        "score": 12.6,
+        "direction": "up",
+        "severity": "High",
+        "harmful": false,
+        "text": "Orders: 499 vs. a typical 130 for a Saturday (+284%, score +12.6)."
+      },
+      {
+        "metric": "revenue",
+        "label": "Revenue",
+        "actual": 60923.48,
+        "baseline": 21186.07,
+        "deviation_pct": 187.6,
+        "score": 8.0,
+        "direction": "up",
+        "severity": "High",
+        "harmful": false,
+        "text": "Revenue: R$ 60,923 vs. a typical R$ 21,186 for a Saturday (+188%, score +8.0)."
+      },
+      {
+        "metric": "late_delivery_rate",
+        "label": "Late delivery rate",
+        "actual": 23.2,
+        "baseline": 5.65,
+        "deviation_pct": 310.6,
+        "score": 5.2,
+        "direction": "up",
+        "severity": "Medium",
+        "harmful": true,
+        "text": "Late delivery rate: 23.2% vs. a typical 5.7% for a Saturday (+17.5 pts, score +5.2)."
+      }
+    ],
+    "observations": [
+      "Revenue moved with order volume, so the change looks volume-driven rather than basket-driven.",
+      "Delivery and review metrics are measured for orders placed on this day (they are known only after delivery)."
+    ],
+    "category_drivers": [
+      {
+        "category": "bed_bath_table",
+        "actual": 72.0,
+        "baseline": 12.5,
+        "change": 59.5,
+        "share_of_total_change_pct": 15.6
+      },
+      {
+        "category": "garden_tools",
+        "actual": 53.0,
+        "baseline": 7.5,
+        "change": 45.5,
+        "share_of_total_change_pct": 11.9
+      },
+      {
+        "category": "furniture_decor",
+        "actual": 51.0,
+        "baseline": 6.0,
+        "change": 45.0,
+        "share_of_total_change_pct": 11.8
+      }
+    ],
+    "calendar": "Falls within the Black Friday weekend / Cyber Monday period.",
+    "investigate": [
+      "new campaigns or channels",
+      "seasonal demand",
+      "promotions or campaigns",
+      "fulfilment capacity for the extra volume",
+      "bot or duplicate orders",
+      "higher order volume"
+    ],
+    "disclaimer": "Possible areas to investigate (not confirmed). The data shows when and how much, not why."
+  },
+  {
+    "day": "2017-11-26",
+    "weekday": "Sunday",
+    "headline": "Orders spiked 159% (+3 related metrics)",
+    "lead_metric": "orders",
+    "severity": "High",
+    "max_abs_score": 8.45,
+    "harmful": true,
+    "methods": [
+      "isolation_forest",
+      "seasonal"
+    ],
+    "what_changed": [
+      {
+        "metric": "new_customers",
+        "label": "New customers",
+        "actual": 380.0,
+        "baseline": 142.0,
+        "deviation_pct": 167.6,
+        "score": 8.45,
+        "direction": "up",
+        "severity": "High",
+        "harmful": false,
+        "text": "New customers: 380 vs. a typical 142 for a Sunday (+168%, score +8.4)."
+      },
+      {
+        "metric": "orders",
+        "label": "Orders",
+        "actual": 391.0,
+        "baseline": 151.0,
+        "deviation_pct": 158.9,
+        "score": 7.99,
+        "direction": "up",
+        "severity": "Medium",
+        "harmful": false,
+        "text": "Orders: 391 vs. a typical 151 for a Sunday (+159%, score +8.0)."
+      },
+      {
+        "metric": "revenue",
+        "label": "Revenue",
+        "actual": 44976.28,
+        "baseline": 18502.155,
+        "deviation_pct": 143.1,
+        "score": 5.33,
+        "direction": "up",
+        "severity": "Medium",
+        "harmful": false,
+        "text": "Revenue: R$ 44,976 vs. a typical R$ 18,502 for a Sunday (+143%, score +5.3)."
+      },
+      {
+        "metric": "late_delivery_rate",
+        "label": "Late delivery rate",
+        "actual": 20.42,
+        "baseline": 5.5600000000000005,
+        "deviation_pct": 267.3,
+        "score": 4.15,
+        "direction": "up",
+        "severity": "Low",
+        "harmful": true,
+        "text": "Late delivery rate: 20.4% vs. a typical 5.6% for a Sunday (+14.9 pts, score +4.2)."
+      }
+    ],
+    "observations": [
+      "Revenue moved with order volume, so the change looks volume-driven rather than basket-driven.",
+      "Delivery and review metrics are measured for orders placed on this day (they are known only after delivery)."
+    ],
+    "category_drivers": [
+      {
+        "category": "bed_bath_table",
+        "actual": 48.0,
+        "baseline": 13.5,
+        "change": 34.5,
+        "share_of_total_change_pct": 13.9
+      },
+      {
+        "category": "toys",
+        "actual": 35.0,
+        "baseline": 9.0,
+        "change": 26.0,
+        "share_of_total_change_pct": 10.5
+      },
+      {
+        "category": "health_beauty",
+        "actual": 34.0,
+        "baseline": 12.0,
+        "change": 22.0,
+        "share_of_total_change_pct": 8.9
+      }
+    ],
+    "calendar": "Falls within the Black Friday weekend / Cyber Monday period.",
+    "investigate": [
+      "new campaigns or channels",
+      "seasonal demand",
+      "promotions or campaigns",
+      "fulfilment capacity for the extra volume",
+      "bot or duplicate orders",
+      "higher order volume"
+    ],
+    "disclaimer": "Possible areas to investigate (not confirmed). The data shows when and how much, not why."
+  },
+  {
+    "day": "2018-07-12",
+    "weekday": "Thursday",
+    "headline": "Cancellation rate rose to 4.8% (typical 0.2%)",
+    "lead_metric": "cancel_rate",
+    "severity": "Medium",
+    "max_abs_score": 7.67,
+    "harmful": true,
+    "methods": [
+      "isolation_forest",
+      "seasonal"
+    ],
+    "what_changed": [
+      {
+        "metric": "cancel_rate",
+        "label": "Cancellation rate",
+        "actual": 4.84,
+        "baseline": 0.205,
+        "deviation_pct": 2261.0,
+        "score": 7.67,
+        "direction": "up",
+        "severity": "Medium",
+        "harmful": true,
+        "text": "Cancellation rate: 4.8% vs. a typical 0.2% for a Thursday (+4.6 pts, score +7.7)."
+      }
+    ],
+    "observations": [],
+    "category_drivers": [],
+    "calendar": null,
+    "investigate": [
+      "payment declines",
+      "stock availability at sellers",
+      "seller-side cancellations",
+      "fraud or risk rules blocking orders"
+    ],
+    "disclaimer": "Possible areas to investigate (not confirmed). The data shows when and how much, not why."
+  },
+  {
+    "day": "2017-11-27",
+    "weekday": "Monday",
+    "headline": "Orders spiked 102% (+2 related metrics)",
+    "lead_metric": "orders",
+    "severity": "Medium",
+    "max_abs_score": 6.88,
+    "harmful": false,
+    "methods": [
+      "isolation_forest",
+      "seasonal"
+    ],
+    "what_changed": [
+      {
+        "metric": "new_customers",
+        "label": "New customers",
+        "actual": 393.0,
+        "baseline": 194.0,
+        "deviation_pct": 102.6,
+        "score": 6.88,
+        "direction": "up",
+        "severity": "Medium",
+        "harmful": false,
+        "text": "New customers: 393 vs. a typical 194 for a Monday (+103%, score +6.9)."
+      },
+      {
+        "metric": "orders",
+        "label": "Orders",
+        "actual": 403.0,
+        "baseline": 199.0,
+        "deviation_pct": 102.5,
+        "score": 6.55,
+        "direction": "up",
+        "severity": "Medium",
+        "harmful": false,
+        "text": "Orders: 403 vs. a typical 199 for a Monday (+102%, score +6.5)."
+      },
+      {
+        "metric": "revenue",
+        "label": "Revenue",
+        "actual": 47923.66,
+        "baseline": 26034.08,
+        "deviation_pct": 84.1,
+        "score": 4.2,
+        "direction": "up",
+        "severity": "Low",
+        "harmful": false,
+        "text": "Revenue: R$ 47,924 vs. a typical R$ 26,034 for a Monday (+84%, score +4.2)."
+      }
+    ],
+    "observations": [
+      "Revenue moved with order volume, so the change looks volume-driven rather than basket-driven."
+    ],
+    "category_drivers": [
+      {
+        "category": "bed_bath_table",
+        "actual": 45.0,
+        "baseline": 17.0,
+        "change": 28.0,
+        "share_of_total_change_pct": 12.5
+      },
+      {
+        "category": "furniture_decor",
+        "actual": 34.0,
+        "baseline": 13.0,
+        "change": 21.0,
+        "share_of_total_change_pct": 9.4
+      },
+      {
+        "category": "toys",
+        "actual": 31.0,
+        "baseline": 10.5,
+        "change": 20.5,
+        "share_of_total_change_pct": 9.2
+      }
+    ],
+    "calendar": "Falls within the Black Friday weekend / Cyber Monday period.",
+    "investigate": [
+      "new campaigns or channels",
+      "seasonal demand",
+      "promotions or campaigns",
+      "fulfilment capacity for the extra volume",
+      "bot or duplicate orders",
+      "higher order volume"
+    ],
+    "disclaimer": "Possible areas to investigate (not confirmed). The data shows when and how much, not why."
+  },
+  {
+    "day": "2018-08-05",
+    "weekday": "Sunday",
+    "headline": "Late delivery rate rose to 17.8% (typical 4.1%)",
+    "lead_metric": "late_delivery_rate",
+    "severity": "Medium",
+    "max_abs_score": 6.86,
+    "harmful": true,
+    "methods": [
+      "isolation_forest",
+      "seasonal"
+    ],
+    "what_changed": [
+      {
+        "metric": "late_delivery_rate",
+        "label": "Late delivery rate",
+        "actual": 17.84,
+        "baseline": 4.115,
+        "deviation_pct": 333.5,
+        "score": 6.86,
+        "direction": "up",
+        "severity": "Medium",
+        "harmful": true,
+        "text": "Late delivery rate: 17.8% vs. a typical 4.1% for a Sunday (+13.7 pts, score +6.9)."
+      }
+    ],
+    "observations": [
+      "Delivery and review metrics are measured for orders placed on this day (they are known only after delivery)."
+    ],
+    "category_drivers": [],
+    "calendar": null,
+    "investigate": [
+      "carrier capacity",
+      "regional disruption",
+      "seller dispatch delays",
+      "unrealistic delivery-date estimates"
+    ],
+    "disclaimer": "Possible areas to investigate (not confirmed). The data shows when and how much, not why."
+  },
+  {
+    "day": "2018-08-06",
+    "weekday": "Monday",
+    "headline": "Late delivery rate rose to 19.8% (typical 6.4%)",
+    "lead_metric": "late_delivery_rate",
+    "severity": "Medium",
+    "max_abs_score": 6.72,
+    "harmful": true,
+    "methods": [
+      "isolation_forest",
+      "seasonal"
+    ],
+    "what_changed": [
+      {
+        "metric": "late_delivery_rate",
+        "label": "Late delivery rate",
+        "actual": 19.83,
+        "baseline": 6.38,
+        "deviation_pct": 210.8,
+        "score": 6.72,
+        "direction": "up",
+        "severity": "Medium",
+        "harmful": true,
+        "text": "Late delivery rate: 19.8% vs. a typical 6.4% for a Monday (+13.4 pts, score +6.7)."
+      }
+    ],
+    "observations": [
+      "Delivery and review metrics are measured for orders placed on this day (they are known only after delivery)."
+    ],
+    "category_drivers": [],
+    "calendar": null,
+    "investigate": [
+      "carrier capacity",
+      "regional disruption",
+      "seller dispatch delays",
+      "unrealistic delivery-date estimates"
+    ],
+    "disclaimer": "Possible areas to investigate (not confirmed). The data shows when and how much, not why."
+  },
+  {
+    "day": "2017-11-28",
+    "weekday": "Tuesday",
+    "headline": "Orders spiked 116% (+2 related metrics)",
+    "lead_metric": "orders",
+    "severity": "Medium",
+    "max_abs_score": 6.68,
+    "harmful": false,
+    "methods": [
+      "isolation_forest",
+      "seasonal"
+    ],
+    "what_changed": [
+      {
+        "metric": "new_customers",
+        "label": "New customers",
+        "actual": 364.0,
+        "baseline": 171.0,
+        "deviation_pct": 112.9,
+        "score": 6.68,
+        "direction": "up",
+        "severity": "Medium",
+        "harmful": false,
+        "text": "New customers: 364 vs. a typical 171 for a Tuesday (+113%, score +6.7)."
+      },
+      {
+        "metric": "orders",
+        "label": "Orders",
+        "actual": 380.0,
+        "baseline": 176.0,
+        "deviation_pct": 115.9,
+        "score": 6.55,
+        "direction": "up",
+        "severity": "Medium",
+        "harmful": false,
+        "text": "Orders: 380 vs. a typical 176 for a Tuesday (+116%, score +6.5)."
+      },
+      {
+        "metric": "revenue",
+        "label": "Revenue",
+        "actual": 47886.55,
+        "baseline": 25252.975,
+        "deviation_pct": 89.6,
+        "score": 4.12,
+        "direction": "up",
+        "severity": "Low",
+        "harmful": false,
+        "text": "Revenue: R$ 47,887 vs. a typical R$ 25,253 for a Tuesday (+90%, score +4.1)."
+      }
+    ],
+    "observations": [
+      "Revenue moved with order volume, so the change looks volume-driven rather than basket-driven."
+    ],
+    "category_drivers": [
+      {
+        "category": "sports_leisure",
+        "actual": 40.0,
+        "baseline": 13.5,
+        "change": 26.5,
+        "share_of_total_change_pct": 12.8
+      },
+      {
+        "category": "toys",
+        "actual": 30.0,
+        "baseline": 6.5,
+        "change": 23.5,
+        "share_of_total_change_pct": 11.4
+      },
+      {
+        "category": "housewares",
+        "actual": 24.0,
+        "baseline": 7.0,
+        "change": 17.0,
+        "share_of_total_change_pct": 8.2
+      }
+    ],
+    "calendar": "Falls within the Black Friday weekend / Cyber Monday period.",
+    "investigate": [
+      "new campaigns or channels",
+      "seasonal demand",
+      "promotions or campaigns",
+      "fulfilment capacity for the extra volume",
+      "bot or duplicate orders",
+      "higher order volume"
+    ],
+    "disclaimer": "Possible areas to investigate (not confirmed). The data shows when and how much, not why."
+  },
+  {
+    "day": "2017-08-29",
+    "weekday": "Tuesday",
+    "headline": "Average order value spiked 96% (+1 related metric)",
+    "lead_metric": "avg_order_value",
+    "severity": "Medium",
+    "max_abs_score": 6.66,
+    "harmful": true,
+    "methods": [
+      "isolation_forest",
+      "seasonal"
+    ],
+    "what_changed": [
+      {
+        "metric": "avg_order_value",
+        "label": "Average order value",
+        "actual": 246.4,
+        "baseline": 125.38,
+        "deviation_pct": 96.5,
+        "score": 6.66,
+        "direction": "up",
+        "severity": "Medium",
+        "harmful": true,
+        "text": "Average order value: R$ 246.40 vs. a typical R$ 125.38 for a Tuesday (+96%, score +6.7)."
+      },
+      {
+        "metric": "revenue",
+        "label": "Revenue",
+        "actual": 33756.48,
+        "baseline": 20203.335,
+        "deviation_pct": 67.1,
+        "score": 4.63,
+        "direction": "up",
+        "severity": "Low",
+        "harmful": false,
+        "text": "Revenue: R$ 33,756 vs. a typical R$ 20,203 for a Tuesday (+67%, score +4.6)."
+      }
+    ],
+    "observations": [
+      "Order volume was normal; the revenue change came with an unusual average order value."
+    ],
+    "category_drivers": [
+      {
+        "category": "computers",
+        "actual": 17000.0,
+        "baseline": 0.0,
+        "change": 17000.0,
+        "share_of_total_change_pct": 112.7
+      },
+      {
+        "category": "watches_gifts",
+        "actual": 2422.79,
+        "baseline": 1108.64,
+        "change": 1314.15,
+        "share_of_total_change_pct": 8.7
+      },
+      {
+        "category": "cool_stuff",
+        "actual": 419.9,
+        "baseline": 1717.64,
+        "change": -1297.74,
+        "share_of_total_change_pct": -8.6
+      }
+    ],
+    "calendar": null,
+    "investigate": [
+      "a few very large orders",
+      "shift toward high-price categories",
+      "pricing errors",
+      "higher order volume",
+      "high-value orders",
+      "promotions"
+    ],
+    "disclaimer": "Possible areas to investigate (not confirmed). The data shows when and how much, not why."
+  },
+  {
+    "day": "2018-08-03",
+    "weekday": "Friday",
+    "headline": "Late delivery rate rose to 15.3% (typical 2.5%)",
+    "lead_metric": "late_delivery_rate",
+    "severity": "Medium",
+    "max_abs_score": 6.36,
+    "harmful": true,
+    "methods": [
+      "isolation_forest",
+      "seasonal"
+    ],
+    "what_changed": [
+      {
+        "metric": "late_delivery_rate",
+        "label": "Late delivery rate",
+        "actual": 15.26,
+        "baseline": 2.545,
+        "deviation_pct": 499.6,
+        "score": 6.36,
+        "direction": "up",
+        "severity": "Medium",
+        "harmful": true,
+        "text": "Late delivery rate: 15.3% vs. a typical 2.5% for a Friday (+12.7 pts, score +6.4)."
+      }
+    ],
+    "observations": [
+      "Delivery and review metrics are measured for orders placed on this day (they are known only after delivery)."
+    ],
+    "category_drivers": [],
+    "calendar": null,
+    "investigate": [
+      "carrier capacity",
+      "regional disruption",
+      "seller dispatch delays",
+      "unrealistic delivery-date estimates"
+    ],
+    "disclaimer": "Possible areas to investigate (not confirmed). The data shows when and how much, not why."
+  },
+  {
+    "day": "2017-04-18",
+    "weekday": "Tuesday",
+    "headline": "Average order value spiked 149%",
+    "lead_metric": "avg_order_value",
+    "severity": "Medium",
+    "max_abs_score": 6.35,
+    "harmful": true,
+    "methods": [
+      "isolation_forest",
+      "seasonal"
+    ],
+    "what_changed": [
+      {
+        "metric": "avg_order_value",
+        "label": "Average order value",
+        "actual": 299.81,
+        "baseline": 120.485,
+        "deviation_pct": 148.8,
+        "score": 6.35,
+        "direction": "up",
+        "severity": "Medium",
+        "harmful": true,
+        "text": "Average order value: R$ 299.81 vs. a typical R$ 120.48 for a Tuesday (+149%, score +6.3)."
+      }
+    ],
+    "observations": [],
+    "category_drivers": [
+      {
+        "category": "small_appliances",
+        "actual": 10537.99,
+        "baseline": 19.95,
+        "change": 10518.04,
+        "share_of_total_change_pct": 88.4
+      },
+      {
+        "category": "bed_bath_table",
+        "actual": 1738.91,
+        "baseline": 506.79,
+        "change": 1232.12,
+        "share_of_total_change_pct": 10.4
+      },
+      {
+        "category": "auto",
+        "actual": 0.0,
+        "baseline": 957.48,
+        "change": -957.48,
+        "share_of_total_change_pct": -8.0
+      }
+    ],
+    "calendar": null,
+    "investigate": [
+      "a few very large orders",
+      "shift toward high-price categories",
+      "pricing errors"
+    ],
+    "disclaimer": "Possible areas to investigate (not confirmed). The data shows when and how much, not why."
+  },
+  {
+    "day": "2018-08-02",
+    "weekday": "Thursday",
+    "headline": "Late delivery rate rose to 15.4% (typical 2.7%)",
+    "lead_metric": "late_delivery_rate",
+    "severity": "Medium",
+    "max_abs_score": 6.34,
+    "harmful": true,
+    "methods": [
+      "isolation_forest",
+      "seasonal"
+    ],
+    "what_changed": [
+      {
+        "metric": "late_delivery_rate",
+        "label": "Late delivery rate",
+        "actual": 15.41,
+        "baseline": 2.73,
+        "deviation_pct": 464.5,
+        "score": 6.34,
+        "direction": "up",
+        "severity": "Medium",
+        "harmful": true,
+        "text": "Late delivery rate: 15.4% vs. a typical 2.7% for a Thursday (+12.7 pts, score +6.3)."
+      }
+    ],
+    "observations": [
+      "Delivery and review metrics are measured for orders placed on this day (they are known only after delivery)."
+    ],
+    "category_drivers": [],
+    "calendar": null,
+    "investigate": [
+      "carrier capacity",
+      "regional disruption",
+      "seller dispatch delays",
+      "unrealistic delivery-date estimates"
+    ],
+    "disclaimer": "Possible areas to investigate (not confirmed). The data shows when and how much, not why."
+  },
+  {
+    "day": "2017-09-29",
+    "weekday": "Friday",
+    "headline": "Average order value spiked 122%",
+    "lead_metric": "avg_order_value",
+    "severity": "Medium",
+    "max_abs_score": 5.88,
+    "harmful": true,
+    "methods": [
+      "isolation_forest",
+      "seasonal"
+    ],
+    "what_changed": [
+      {
+        "metric": "avg_order_value",
+        "label": "Average order value",
+        "actual": 266.19,
+        "baseline": 119.86500000000001,
+        "deviation_pct": 122.1,
+        "score": 5.88,
+        "direction": "up",
+        "severity": "Medium",
+        "harmful": true,
+        "text": "Average order value: R$ 266.19 vs. a typical R$ 119.87 for a Friday (+122%, score +5.9)."
+      }
+    ],
+    "observations": [],
+    "category_drivers": [
+      {
+        "category": "fixed_telephony",
+        "actual": 13440.0,
+        "baseline": 0.0,
+        "change": 13440.0,
+        "share_of_total_change_pct": 83.3
+      },
+      {
+        "category": "auto",
+        "actual": 1850.89,
+        "baseline": 401.22,
+        "change": 1449.68,
+        "share_of_total_change_pct": 9.0
+      },
+      {
+        "category": "cool_stuff",
+        "actual": 1974.67,
+        "baseline": 913.11,
+        "change": 1061.56,
+        "share_of_total_change_pct": 6.6
+      }
+    ],
+    "calendar": null,
+    "investigate": [
+      "a few very large orders",
+      "shift toward high-price categories",
+      "pricing errors"
+    ],
+    "disclaimer": "Possible areas to investigate (not confirmed). The data shows when and how much, not why."
+  },
+  {
+    "day": "2018-08-07",
+    "weekday": "Tuesday",
+    "headline": "Late delivery rate rose to 17.9% (typical 6.3%)",
+    "lead_metric": "late_delivery_rate",
+    "severity": "Medium",
+    "max_abs_score": 5.76,
+    "harmful": true,
+    "methods": [
+      "isolation_forest",
+      "seasonal"
+    ],
+    "what_changed": [
+      {
+        "metric": "late_delivery_rate",
+        "label": "Late delivery rate",
+        "actual": 17.85,
+        "baseline": 6.34,
+        "deviation_pct": 181.5,
+        "score": 5.76,
+        "direction": "up",
+        "severity": "Medium",
+        "harmful": true,
+        "text": "Late delivery rate: 17.9% vs. a typical 6.3% for a Tuesday (+11.5 pts, score +5.8)."
+      }
+    ],
+    "observations": [
+      "Delivery and review metrics are measured for orders placed on this day (they are known only after delivery)."
+    ],
+    "category_drivers": [],
+    "calendar": null,
+    "investigate": [
+      "carrier capacity",
+      "regional disruption",
+      "seller dispatch delays",
+      "unrealistic delivery-date estimates"
+    ],
+    "disclaimer": "Possible areas to investigate (not confirmed). The data shows when and how much, not why."
+  },
+  {
+    "day": "2018-05-23",
+    "weekday": "Wednesday",
+    "headline": "Orders dropped 59% (+1 related metric)",
+    "lead_metric": "orders",
+    "severity": "Medium",
+    "max_abs_score": 5.26,
+    "harmful": true,
+    "methods": [
+      "isolation_forest",
+      "seasonal"
+    ],
+    "what_changed": [
+      {
+        "metric": "new_customers",
+        "label": "New customers",
+        "actual": 130.0,
+        "baseline": 309.5,
+        "deviation_pct": -58.0,
+        "score": -5.26,
+        "direction": "down",
+        "severity": "Medium",
+        "harmful": true,
+        "text": "New customers: 130 vs. a typical 310 for a Wednesday (-58%, score -5.3)."
+      },
+      {
+        "metric": "orders",
+        "label": "Orders",
+        "actual": 132.0,
+        "baseline": 320.0,
+        "deviation_pct": -58.8,
+        "score": -5.23,
+        "direction": "down",
+        "severity": "Medium",
+        "harmful": true,
+        "text": "Orders: 132 vs. a typical 320 for a Wednesday (-59%, score -5.2)."
+      }
+    ],
+    "observations": [],
+    "category_drivers": [
+      {
+        "category": "health_beauty",
+        "actual": 10.0,
+        "baseline": 35.0,
+        "change": -25.0,
+        "share_of_total_change_pct": 13.9
+      },
+      {
+        "category": "watches_gifts",
+        "actual": 3.0,
+        "baseline": 27.5,
+        "change": -24.5,
+        "share_of_total_change_pct": 13.6
+      },
+      {
+        "category": "sports_leisure",
+        "actual": 9.0,
+        "baseline": 25.5,
+        "change": -16.5,
+        "share_of_total_change_pct": 9.2
+      }
+    ],
+    "calendar": "Falls within the Brazil truckers' strike (nationwide road freight stoppage).",
+    "investigate": [
+      "acquisition channels (ads, SEO, marketplaces)",
+      "sign-up or first-checkout issues",
+      "checkout or payment errors",
+      "site or app outage",
+      "paused marketing campaigns",
+      "stock-outs in top categories"
+    ],
+    "disclaimer": "Possible areas to investigate (not confirmed). The data shows when and how much, not why."
+  },
+  {
+    "day": "2018-08-01",
+    "weekday": "Wednesday",
+    "headline": "Late delivery rate rose to 13.1% (typical 3.0%)",
+    "lead_metric": "late_delivery_rate",
+    "severity": "Medium",
+    "max_abs_score": 5.03,
+    "harmful": true,
+    "methods": [
+      "seasonal"
+    ],
+    "what_changed": [
+      {
+        "metric": "late_delivery_rate",
+        "label": "Late delivery rate",
+        "actual": 13.07,
+        "baseline": 3.005,
+        "deviation_pct": 334.9,
+        "score": 5.03,
+        "direction": "up",
+        "severity": "Medium",
+        "harmful": true,
+        "text": "Late delivery rate: 13.1% vs. a typical 3.0% for a Wednesday (+10.1 pts, score +5.0)."
+      }
+    ],
+    "observations": [
+      "Delivery and review metrics are measured for orders placed on this day (they are known only after delivery)."
+    ],
+    "category_drivers": [],
+    "calendar": null,
+    "investigate": [
+      "carrier capacity",
+      "regional disruption",
+      "seller dispatch delays",
+      "unrealistic delivery-date estimates"
+    ],
+    "disclaimer": "Possible areas to investigate (not confirmed). The data shows when and how much, not why."
+  },
+  {
+    "day": "2017-11-29",
+    "weekday": "Wednesday",
+    "headline": "Orders spiked 79% (+2 related metrics)",
+    "lead_metric": "orders",
+    "severity": "Low",
+    "max_abs_score": 4.95,
+    "harmful": true,
+    "methods": [
+      "isolation_forest",
+      "seasonal"
+    ],
+    "what_changed": [
+      {
+        "metric": "new_customers",
+        "label": "New customers",
+        "actual": 318.0,
+        "baseline": 175.0,
+        "deviation_pct": 81.7,
+        "score": 4.95,
+        "direction": "up",
+        "severity": "Low",
+        "harmful": false,
+        "text": "New customers: 318 vs. a typical 175 for a Wednesday (+82%, score +5.0)."
+      },
+      {
+        "metric": "orders",
+        "label": "Orders",
+        "actual": 323.0,
+        "baseline": 180.5,
+        "deviation_pct": 78.9,
+        "score": 4.58,
+        "direction": "up",
+        "severity": "Low",
+        "harmful": false,
+        "text": "Orders: 323 vs. a typical 180 for a Wednesday (+79%, score +4.6)."
+      },
+      {
+        "metric": "late_delivery_rate",
+        "label": "Late delivery rate",
+        "actual": 20.38,
+        "baseline": 6.949999999999999,
+        "deviation_pct": 193.2,
+        "score": 3.7,
+        "direction": "up",
+        "severity": "Low",
+        "harmful": true,
+        "text": "Late delivery rate: 20.4% vs. a typical 6.9% for a Wednesday (+13.4 pts, score +3.7)."
+      }
+    ],
+    "observations": [
+      "Delivery and review metrics are measured for orders placed on this day (they are known only after delivery)."
+    ],
+    "category_drivers": [
+      {
+        "category": "health_beauty",
+        "actual": 25.0,
+        "baseline": 11.0,
+        "change": 14.0,
+        "share_of_total_change_pct": 8.3
+      },
+      {
+        "category": "electronics",
+        "actual": 16.0,
+        "baseline": 3.0,
+        "change": 13.0,
+        "share_of_total_change_pct": 7.7
+      },
+      {
+        "category": "telephony",
+        "actual": 19.0,
+        "baseline": 6.5,
+        "change": 12.5,
+        "share_of_total_change_pct": 7.4
+      }
+    ],
+    "calendar": null,
+    "investigate": [
+      "new campaigns or channels",
+      "seasonal demand",
+      "promotions or campaigns",
+      "fulfilment capacity for the extra volume",
+      "bot or duplicate orders",
+      "carrier capacity"
+    ],
+    "disclaimer": "Possible areas to investigate (not confirmed). The data shows when and how much, not why."
+  },
+  {
+    "day": "2017-09-03",
+    "weekday": "Sunday",
+    "headline": "Revenue spiked 111% (+1 related metric)",
+    "lead_metric": "revenue",
+    "severity": "Low",
+    "max_abs_score": 4.7,
+    "harmful": true,
+    "methods": [
+      "isolation_forest",
+      "seasonal"
+    ],
+    "what_changed": [
+      {
+        "metric": "revenue",
+        "label": "Revenue",
+        "actual": 27741.42,
+        "baseline": 13120.83,
+        "deviation_pct": 111.4,
+        "score": 4.7,
+        "direction": "up",
+        "severity": "Low",
+        "harmful": false,
+        "text": "Revenue: R$ 27,741 vs. a typical R$ 13,121 for a Sunday (+111%, score +4.7)."
+      },
+      {
+        "metric": "avg_order_value",
+        "label": "Average order value",
+        "actual": 223.72,
+        "baseline": 128.15,
+        "deviation_pct": 74.6,
+        "score": 4.46,
+        "direction": "up",
+        "severity": "Low",
+        "harmful": true,
+        "text": "Average order value: R$ 223.72 vs. a typical R$ 128.15 for a Sunday (+75%, score +4.5)."
+      }
+    ],
+    "observations": [
+      "Order volume was normal; the revenue change came with an unusual average order value."
+    ],
+    "category_drivers": [
+      {
+        "category": "watches_gifts",
+        "actual": 5309.96,
+        "baseline": 880.8,
+        "change": 4429.16,
+        "share_of_total_change_pct": 26.7
+      },
+      {
+        "category": "computers",
+        "actual": 3800.0,
+        "baseline": 0.0,
+        "change": 3800.0,
+        "share_of_total_change_pct": 22.9
+      },
+      {
+        "category": "pet_shop",
+        "actual": 2090.54,
+        "baseline": 158.07,
+        "change": 1932.46,
+        "share_of_total_change_pct": 11.6
+      }
+    ],
+    "calendar": null,
+    "investigate": [
+      "higher order volume",
+      "high-value orders",
+      "promotions",
+      "a few very large orders",
+      "shift toward high-price categories",
+      "pricing errors"
+    ],
+    "disclaimer": "Possible areas to investigate (not confirmed). The data shows when and how much, not why."
+  },
+  {
+    "day": "2018-05-21",
+    "weekday": "Monday",
+    "headline": "Cancellation rate rose to 2.4% (typical 0.1%)",
+    "lead_metric": "cancel_rate",
+    "severity": "Low",
+    "max_abs_score": 4.55,
+    "harmful": true,
+    "methods": [
+      "isolation_forest",
+      "seasonal"
+    ],
+    "what_changed": [
+      {
+        "metric": "cancel_rate",
+        "label": "Cancellation rate",
+        "actual": 2.43,
+        "baseline": 0.135,
+        "deviation_pct": 1700.0,
+        "score": 4.55,
+        "direction": "up",
+        "severity": "Low",
+        "harmful": true,
+        "text": "Cancellation rate: 2.4% vs. a typical 0.1% for a Monday (+2.3 pts, score +4.5)."
+      }
+    ],
+    "observations": [],
+    "category_drivers": [],
+    "calendar": "Falls within the Brazil truckers' strike (nationwide road freight stoppage).",
+    "investigate": [
+      "payment declines",
+      "stock availability at sellers",
+      "seller-side cancellations",
+      "fraud or risk rules blocking orders"
+    ],
+    "disclaimer": "Possible areas to investigate (not confirmed). The data shows when and how much, not why."
+  },
+  {
+    "day": "2018-08-04",
+    "weekday": "Saturday",
+    "headline": "Late delivery rate rose to 11.0% (typical 2.2%)",
+    "lead_metric": "late_delivery_rate",
+    "severity": "Low",
+    "max_abs_score": 4.39,
+    "harmful": true,
+    "methods": [
+      "seasonal"
+    ],
+    "what_changed": [
+      {
+        "metric": "late_delivery_rate",
+        "label": "Late delivery rate",
+        "actual": 11.02,
+        "baseline": 2.23,
+        "deviation_pct": 394.2,
+        "score": 4.39,
+        "direction": "up",
+        "severity": "Low",
+        "harmful": true,
+        "text": "Late delivery rate: 11.0% vs. a typical 2.2% for a Saturday (+8.8 pts, score +4.4)."
+      }
+    ],
+    "observations": [
+      "Delivery and review metrics are measured for orders placed on this day (they are known only after delivery)."
+    ],
+    "category_drivers": [],
+    "calendar": null,
+    "investigate": [
+      "carrier capacity",
+      "regional disruption",
+      "seller dispatch delays",
+      "unrealistic delivery-date estimates"
+    ],
+    "disclaimer": "Possible areas to investigate (not confirmed). The data shows when and how much, not why."
+  },
+  {
+    "day": "2017-09-23",
+    "weekday": "Saturday",
+    "headline": "Cancellation rate rose to 4.5% (typical 0.0%)",
+    "lead_metric": "cancel_rate",
+    "severity": "Low",
+    "max_abs_score": 4.35,
+    "harmful": true,
+    "methods": [
+      "isolation_forest",
+      "seasonal"
+    ],
+    "what_changed": [
+      {
+        "metric": "cancel_rate",
+        "label": "Cancellation rate",
+        "actual": 4.55,
+        "baseline": 0.0,
+        "deviation_pct": NaN,
+        "score": 4.35,
+        "direction": "up",
+        "severity": "Low",
+        "harmful": true,
+        "text": "Cancellation rate: 4.5% vs. a typical 0.0% for a Saturday (+4.5 pts, score +4.3)."
+      }
+    ],
+    "observations": [],
+    "category_drivers": [],
+    "calendar": null,
+    "investigate": [
+      "payment declines",
+      "stock availability at sellers",
+      "seller-side cancellations",
+      "fraud or risk rules blocking orders"
+    ],
+    "disclaimer": "Possible areas to investigate (not confirmed). The data shows when and how much, not why."
+  },
+  {
+    "day": "2018-05-24",
+    "weekday": "Thursday",
+    "headline": "Orders dropped 57% (+1 related metric)",
+    "lead_metric": "orders",
+    "severity": "Low",
+    "max_abs_score": 4.35,
+    "harmful": true,
+    "methods": [
+      "isolation_forest",
+      "seasonal"
+    ],
+    "what_changed": [
+      {
+        "metric": "new_customers",
+        "label": "New customers",
+        "actual": 110.0,
+        "baseline": 258.5,
+        "deviation_pct": -57.4,
+        "score": -4.35,
+        "direction": "down",
+        "severity": "Low",
+        "harmful": true,
+        "text": "New customers: 110 vs. a typical 258 for a Thursday (-57%, score -4.3)."
+      },
+      {
+        "metric": "orders",
+        "label": "Orders",
+        "actual": 114.0,
+        "baseline": 266.5,
+        "deviation_pct": -57.2,
+        "score": -4.24,
+        "direction": "down",
+        "severity": "Low",
+        "harmful": true,
+        "text": "Orders: 114 vs. a typical 266 for a Thursday (-57%, score -4.2)."
+      }
+    ],
+    "observations": [],
+    "category_drivers": [
+      {
+        "category": "watches_gifts",
+        "actual": 6.0,
+        "baseline": 35.5,
+        "change": -29.5,
+        "share_of_total_change_pct": 18.8
+      },
+      {
+        "category": "health_beauty",
+        "actual": 12.0,
+        "baseline": 31.5,
+        "change": -19.5,
+        "share_of_total_change_pct": 12.5
+      },
+      {
+        "category": "computers_accessories",
+        "actual": 1.0,
+        "baseline": 16.5,
+        "change": -15.5,
+        "share_of_total_change_pct": 9.9
+      }
+    ],
+    "calendar": "Falls within the Brazil truckers' strike (nationwide road freight stoppage).",
+    "investigate": [
+      "acquisition channels (ads, SEO, marketplaces)",
+      "sign-up or first-checkout issues",
+      "checkout or payment errors",
+      "site or app outage",
+      "paused marketing campaigns",
+      "stock-outs in top categories"
+    ],
+    "disclaimer": "Possible areas to investigate (not confirmed). The data shows when and how much, not why."
+  },
+  {
+    "day": "2017-11-20",
+    "weekday": "Monday",
+    "headline": "Revenue spiked 91%",
+    "lead_metric": "revenue",
+    "severity": "Low",
+    "max_abs_score": 4.31,
+    "harmful": false,
+    "methods": [
+      "isolation_forest",
+      "seasonal"
+    ],
+    "what_changed": [
+      {
+        "metric": "revenue",
+        "label": "Revenue",
+        "actual": 44235.47,
+        "baseline": 23169.21,
+        "deviation_pct": 90.9,
+        "score": 4.31,
+        "direction": "up",
+        "severity": "Low",
+        "harmful": false,
+        "text": "Revenue: R$ 44,235 vs. a typical R$ 23,169 for a Monday (+91%, score +4.3)."
+      }
+    ],
+    "observations": [],
+    "category_drivers": [
+      {
+        "category": "health_beauty",
+        "actual": 5286.05,
+        "baseline": 788.65,
+        "change": 4497.4,
+        "share_of_total_change_pct": 21.1
+      },
+      {
+        "category": "agro_industry_and_commerce",
+        "actual": 2990.0,
+        "baseline": 22.15,
+        "change": 2967.85,
+        "share_of_total_change_pct": 13.9
+      },
+      {
+        "category": "cool_stuff",
+        "actual": 4675.78,
+        "baseline": 2337.94,
+        "change": 2337.84,
+        "share_of_total_change_pct": 11.0
+      }
+    ],
+    "calendar": null,
+    "investigate": [
+      "higher order volume",
+      "high-value orders",
+      "promotions"
+    ],
+    "disclaimer": "Possible areas to investigate (not confirmed). The data shows when and how much, not why."
+  },
+  {
+    "day": "2017-11-23",
+    "weekday": "Thursday",
+    "headline": "Orders spiked 69% (+2 related metrics)",
+    "lead_metric": "orders",
+    "severity": "Low",
+    "max_abs_score": 4.31,
+    "harmful": false,
+    "methods": [
+      "isolation_forest",
+      "seasonal"
+    ],
+    "what_changed": [
+      {
+        "metric": "new_customers",
+        "label": "New customers",
+        "actual": 276.0,
+        "baseline": 162.5,
+        "deviation_pct": 69.8,
+        "score": 4.31,
+        "direction": "up",
+        "severity": "Low",
+        "harmful": false,
+        "text": "New customers: 276 vs. a typical 162 for a Thursday (+70%, score +4.3)."
+      },
+      {
+        "metric": "revenue",
+        "label": "Revenue",
+        "actual": 43563.89,
+        "baseline": 23246.074999999997,
+        "deviation_pct": 87.4,
+        "score": 4.09,
+        "direction": "up",
+        "severity": "Low",
+        "harmful": false,
+        "text": "Revenue: R$ 43,564 vs. a typical R$ 23,246 for a Thursday (+87%, score +4.1)."
+      },
+      {
+        "metric": "orders",
+        "label": "Orders",
+        "actual": 283.0,
+        "baseline": 167.5,
+        "deviation_pct": 69.0,
+        "score": 4.0,
+        "direction": "up",
+        "severity": "Low",
+        "harmful": false,
+        "text": "Orders: 283 vs. a typical 168 for a Thursday (+69%, score +4.0)."
+      }
+    ],
+    "observations": [
+      "Revenue moved with order volume, so the change looks volume-driven rather than basket-driven."
+    ],
+    "category_drivers": [
+      {
+        "category": "toys",
+        "actual": 22.0,
+        "baseline": 7.5,
+        "change": 14.5,
+        "share_of_total_change_pct": 12.3
+      },
+      {
+        "category": "bed_bath_table",
+        "actual": 31.0,
+        "baseline": 17.0,
+        "change": 14.0,
+        "share_of_total_change_pct": 11.9
+      },
+      {
+        "category": "health_beauty",
+        "actual": 23.0,
+        "baseline": 9.5,
+        "change": 13.5,
+        "share_of_total_change_pct": 11.5
+      }
+    ],
+    "calendar": null,
+    "investigate": [
+      "new campaigns or channels",
+      "seasonal demand",
+      "higher order volume",
+      "high-value orders",
+      "promotions",
+      "promotions or campaigns"
+    ],
+    "disclaimer": "Possible areas to investigate (not confirmed). The data shows when and how much, not why."
+  },
+  {
+    "day": "2018-05-28",
+    "weekday": "Monday",
+    "headline": "Orders dropped 53% (+1 related metric)",
+    "lead_metric": "orders",
+    "severity": "Low",
+    "max_abs_score": 4.29,
+    "harmful": true,
+    "methods": [
+      "isolation_forest",
+      "seasonal"
+    ],
+    "what_changed": [
+      {
+        "metric": "orders",
+        "label": "Orders",
+        "actual": 143.0,
+        "baseline": 302.0,
+        "deviation_pct": -52.6,
+        "score": -4.29,
+        "direction": "down",
+        "severity": "Low",
+        "harmful": true,
+        "text": "Orders: 143 vs. a typical 302 for a Monday (-53%, score -4.3)."
+      },
+      {
+        "metric": "new_customers",
+        "label": "New customers",
+        "actual": 136.0,
+        "baseline": 292.5,
+        "deviation_pct": -53.5,
+        "score": -4.1,
+        "direction": "down",
+        "severity": "Low",
+        "harmful": true,
+        "text": "New customers: 136 vs. a typical 292 for a Monday (-54%, score -4.1)."
+      }
+    ],
+    "observations": [],
+    "category_drivers": [
+      {
+        "category": "watches_gifts",
+        "actual": 8.0,
+        "baseline": 25.0,
+        "change": -17.0,
+        "share_of_total_change_pct": 12.1
+      },
+      {
+        "category": "health_beauty",
+        "actual": 9.0,
+        "baseline": 26.0,
+        "change": -17.0,
+        "share_of_total_change_pct": 12.1
+      },
+      {
+        "category": "electronics",
+        "actual": 3.0,
+        "baseline": 12.5,
+        "change": -9.5,
+        "share_of_total_change_pct": 6.7
+      }
+    ],
+    "calendar": "Falls within the Brazil truckers' strike (nationwide road freight stoppage).",
+    "investigate": [
+      "checkout or payment errors",
+      "site or app outage",
+      "paused marketing campaigns",
+      "stock-outs in top categories",
+      "external disruption (logistics, holidays)",
+      "acquisition channels (ads, SEO, marketplaces)"
+    ],
+    "disclaimer": "Possible areas to investigate (not confirmed). The data shows when and how much, not why."
+  },
+  {
+    "day": "2018-05-30",
+    "weekday": "Wednesday",
+    "headline": "Orders dropped 56% (+1 related metric)",
+    "lead_metric": "orders",
+    "severity": "Low",
+    "max_abs_score": 4.15,
+    "harmful": true,
+    "methods": [
+      "isolation_forest",
+      "seasonal"
+    ],
+    "what_changed": [
+      {
+        "metric": "orders",
+        "label": "Orders",
+        "actual": 140.0,
+        "baseline": 320.0,
+        "deviation_pct": -56.2,
+        "score": -4.15,
+        "direction": "down",
+        "severity": "Low",
+        "harmful": true,
+        "text": "Orders: 140 vs. a typical 320 for a Wednesday (-56%, score -4.2)."
+      },
+      {
+        "metric": "new_customers",
+        "label": "New customers",
+        "actual": 135.0,
+        "baseline": 309.5,
+        "deviation_pct": -56.4,
+        "score": -4.02,
+        "direction": "down",
+        "severity": "Low",
+        "harmful": true,
+        "text": "New customers: 135 vs. a typical 310 for a Wednesday (-56%, score -4.0)."
+      }
+    ],
+    "observations": [],
+    "category_drivers": [
+      {
+        "category": "health_beauty",
+        "actual": 14.0,
+        "baseline": 35.0,
+        "change": -21.0,
+        "share_of_total_change_pct": 14.5
+      },
+      {
+        "category": "furniture_decor",
+        "actual": 5.0,
+        "baseline": 23.0,
+        "change": -18.0,
+        "share_of_total_change_pct": 12.5
+      },
+      {
+        "category": "watches_gifts",
+        "actual": 8.0,
+        "baseline": 26.0,
+        "change": -18.0,
+        "share_of_total_change_pct": 12.5
+      }
+    ],
+    "calendar": "Falls within the Brazil truckers' strike (nationwide road freight stoppage).",
+    "investigate": [
+      "checkout or payment errors",
+      "site or app outage",
+      "paused marketing campaigns",
+      "stock-outs in top categories",
+      "external disruption (logistics, holidays)",
+      "acquisition channels (ads, SEO, marketplaces)"
+    ],
+    "disclaimer": "Possible areas to investigate (not confirmed). The data shows when and how much, not why."
+  },
+  {
+    "day": "2017-11-21",
+    "weekday": "Tuesday",
+    "headline": "Late delivery rate rose to 19.8% (typical 6.9%)",
+    "lead_metric": "late_delivery_rate",
+    "severity": "Low",
+    "max_abs_score": 4.1,
+    "harmful": true,
+    "methods": [
+      "isolation_forest",
+      "seasonal"
+    ],
+    "what_changed": [
+      {
+        "metric": "late_delivery_rate",
+        "label": "Late delivery rate",
+        "actual": 19.82,
+        "baseline": 6.93,
+        "deviation_pct": 186.0,
+        "score": 4.1,
+        "direction": "up",
+        "severity": "Low",
+        "harmful": true,
+        "text": "Late delivery rate: 19.8% vs. a typical 6.9% for a Tuesday (+12.9 pts, score +4.1)."
+      }
+    ],
+    "observations": [
+      "Delivery and review metrics are measured for orders placed on this day (they are known only after delivery)."
+    ],
+    "category_drivers": [],
+    "calendar": null,
+    "investigate": [
+      "carrier capacity",
+      "regional disruption",
+      "seller dispatch delays",
+      "unrealistic delivery-date estimates"
+    ],
+    "disclaimer": "Possible areas to investigate (not confirmed). The data shows when and how much, not why."
+  },
+  {
+    "day": "2018-05-25",
+    "weekday": "Friday",
+    "headline": "Orders dropped 58% (+1 related metric)",
+    "lead_metric": "orders",
+    "severity": "Low",
+    "max_abs_score": 4.09,
+    "harmful": true,
+    "methods": [
+      "isolation_forest",
+      "seasonal"
+    ],
+    "what_changed": [
+      {
+        "metric": "new_customers",
+        "label": "New customers",
+        "actual": 97.0,
+        "baseline": 236.5,
+        "deviation_pct": -59.0,
+        "score": -4.09,
+        "direction": "down",
+        "severity": "Low",
+        "harmful": true,
+        "text": "New customers: 97 vs. a typical 236 for a Friday (-59%, score -4.1)."
+      },
+      {
+        "metric": "orders",
+        "label": "Orders",
+        "actual": 104.0,
+        "baseline": 244.5,
+        "deviation_pct": -57.5,
+        "score": -3.91,
+        "direction": "down",
+        "severity": "Low",
+        "harmful": true,
+        "text": "Orders: 104 vs. a typical 244 for a Friday (-58%, score -3.9)."
+      }
+    ],
+    "observations": [],
+    "category_drivers": [
+      {
+        "category": "watches_gifts",
+        "actual": 4.0,
+        "baseline": 19.0,
+        "change": -15.0,
+        "share_of_total_change_pct": 10.9
+      },
+      {
+        "category": "health_beauty",
+        "actual": 10.0,
+        "baseline": 22.0,
+        "change": -12.0,
+        "share_of_total_change_pct": 8.8
+      },
+      {
+        "category": "sports_leisure",
+        "actual": 2.0,
+        "baseline": 14.0,
+        "change": -12.0,
+        "share_of_total_change_pct": 8.8
+      }
+    ],
+    "calendar": "Falls within the Brazil truckers' strike (nationwide road freight stoppage).",
+    "investigate": [
+      "acquisition channels (ads, SEO, marketplaces)",
+      "sign-up or first-checkout issues",
+      "checkout or payment errors",
+      "site or app outage",
+      "paused marketing campaigns",
+      "stock-outs in top categories"
+    ],
+    "disclaimer": "Possible areas to investigate (not confirmed). The data shows when and how much, not why."
+  },
+  {
+    "day": "2017-09-24",
+    "weekday": "Sunday",
+    "headline": "Cancellation rate rose to 5.1% (typical 0.8%)",
+    "lead_metric": "cancel_rate",
+    "severity": "Low",
+    "max_abs_score": 4.08,
+    "harmful": true,
+    "methods": [
+      "isolation_forest",
+      "seasonal"
+    ],
+    "what_changed": [
+      {
+        "metric": "cancel_rate",
+        "label": "Cancellation rate",
+        "actual": 5.08,
+        "baseline": 0.8200000000000001,
+        "deviation_pct": 519.5,
+        "score": 4.08,
+        "direction": "up",
+        "severity": "Low",
+        "harmful": true,
+        "text": "Cancellation rate: 5.1% vs. a typical 0.8% for a Sunday (+4.3 pts, score +4.1)."
+      }
+    ],
+    "observations": [],
+    "category_drivers": [],
+    "calendar": null,
+    "investigate": [
+      "payment declines",
+      "stock availability at sellers",
+      "seller-side cancellations",
+      "fraud or risk rules blocking orders"
+    ],
+    "disclaimer": "Possible areas to investigate (not confirmed). The data shows when and how much, not why."
+  },
+  {
+    "day": "2018-02-25",
+    "weekday": "Sunday",
+    "headline": "Average review score fell to 3.52 stars (typical 4.02 stars)",
+    "lead_metric": "avg_review_score",
+    "severity": "Low",
+    "max_abs_score": 3.94,
+    "harmful": true,
+    "methods": [
+      "isolation_forest",
+      "seasonal"
+    ],
+    "what_changed": [
+      {
+        "metric": "avg_review_score",
+        "label": "Average review score",
+        "actual": 3.525,
+        "baseline": 4.0200000000000005,
+        "deviation_pct": -12.3,
+        "score": -3.94,
+        "direction": "down",
+        "severity": "Low",
+        "harmful": true,
+        "text": "Average review score: 3.52 stars vs. a typical 4.02 stars for a Sunday (-0.50 stars, score -3.9)."
+      }
+    ],
+    "observations": [
+      "Delivery and review metrics are measured for orders placed on this day (they are known only after delivery)."
+    ],
+    "category_drivers": [],
+    "calendar": null,
+    "investigate": [
+      "late deliveries for these orders",
+      "product quality in specific categories",
+      "wrong or damaged items"
+    ],
+    "disclaimer": "Possible areas to investigate (not confirmed). The data shows when and how much, not why."
+  },
+  {
+    "day": "2017-08-30",
+    "weekday": "Wednesday",
+    "headline": "Revenue spiked 60%",
+    "lead_metric": "revenue",
+    "severity": "Low",
+    "max_abs_score": 3.88,
+    "harmful": false,
+    "methods": [
+      "seasonal"
+    ],
+    "what_changed": [
+      {
+        "metric": "revenue",
+        "label": "Revenue",
+        "actual": 30856.17,
+        "baseline": 19253.809999999998,
+        "deviation_pct": 60.3,
+        "score": 3.88,
+        "direction": "up",
+        "severity": "Low",
+        "harmful": false,
+        "text": "Revenue: R$ 30,856 vs. a typical R$ 19,254 for a Wednesday (+60%, score +3.9)."
+      }
+    ],
+    "observations": [],
+    "category_drivers": [
+      {
+        "category": "computers",
+        "actual": 10800.0,
+        "baseline": 0.0,
+        "change": 10800.0,
+        "share_of_total_change_pct": 80.4
+      },
+      {
+        "category": "auto",
+        "actual": 498.32,
+        "baseline": 1652.43,
+        "change": -1154.11,
+        "share_of_total_change_pct": -8.6
+      },
+      {
+        "category": "baby",
+        "actual": 1423.69,
+        "baseline": 552.21,
+        "change": 871.48,
+        "share_of_total_change_pct": 6.5
+      }
+    ],
+    "calendar": null,
+    "investigate": [
+      "higher order volume",
+      "high-value orders",
+      "promotions"
+    ],
+    "disclaimer": "Possible areas to investigate (not confirmed). The data shows when and how much, not why."
+  },
+  {
+    "day": "2018-05-29",
+    "weekday": "Tuesday",
+    "headline": "Orders dropped 49% (+1 related metric)",
+    "lead_metric": "orders",
+    "severity": "Low",
+    "max_abs_score": 3.82,
+    "harmful": true,
+    "methods": [
+      "isolation_forest",
+      "seasonal"
+    ],
+    "what_changed": [
+      {
+        "metric": "orders",
+        "label": "Orders",
+        "actual": 149.0,
+        "baseline": 293.5,
+        "deviation_pct": -49.2,
+        "score": -3.82,
+        "direction": "down",
+        "severity": "Low",
+        "harmful": true,
+        "text": "Orders: 149 vs. a typical 294 for a Tuesday (-49%, score -3.8)."
+      },
+      {
+        "metric": "new_customers",
+        "label": "New customers",
+        "actual": 143.0,
+        "baseline": 284.0,
+        "deviation_pct": -49.6,
+        "score": -3.52,
+        "direction": "down",
+        "severity": "Low",
+        "harmful": true,
+        "text": "New customers: 143 vs. a typical 284 for a Tuesday (-50%, score -3.5)."
+      }
+    ],
+    "observations": [],
+    "category_drivers": [
+      {
+        "category": "bed_bath_table",
+        "actual": 13.0,
+        "baseline": 30.0,
+        "change": -17.0,
+        "share_of_total_change_pct": 13.8
+      },
+      {
+        "category": "health_beauty",
+        "actual": 16.0,
+        "baseline": 30.5,
+        "change": -14.5,
+        "share_of_total_change_pct": 11.8
+      },
+      {
+        "category": "housewares",
+        "actual": 7.0,
+        "baseline": 20.0,
+        "change": -13.0,
+        "share_of_total_change_pct": 10.6
+      }
+    ],
+    "calendar": "Falls within the Brazil truckers' strike (nationwide road freight stoppage).",
+    "investigate": [
+      "checkout or payment errors",
+      "site or app outage",
+      "paused marketing campaigns",
+      "stock-outs in top categories",
+      "external disruption (logistics, holidays)",
+      "acquisition channels (ads, SEO, marketplaces)"
+    ],
+    "disclaimer": "Possible areas to investigate (not confirmed). The data shows when and how much, not why."
+  },
+  {
+    "day": "2017-06-21",
+    "weekday": "Wednesday",
+    "headline": "Orders dropped 73% (+1 related metric)",
+    "lead_metric": "orders",
+    "severity": "Low",
+    "max_abs_score": 3.78,
+    "harmful": true,
+    "methods": [
+      "isolation_forest",
+      "seasonal"
+    ],
+    "what_changed": [
+      {
+        "metric": "new_customers",
+        "label": "New customers",
+        "actual": 34.0,
+        "baseline": 126.5,
+        "deviation_pct": -73.1,
+        "score": -3.78,
+        "direction": "down",
+        "severity": "Low",
+        "harmful": true,
+        "text": "New customers: 34 vs. a typical 126 for a Wednesday (-73%, score -3.8)."
+      },
+      {
+        "metric": "orders",
+        "label": "Orders",
+        "actual": 35.0,
+        "baseline": 130.0,
+        "deviation_pct": -73.1,
+        "score": -3.66,
+        "direction": "down",
+        "severity": "Low",
+        "harmful": true,
+        "text": "Orders: 35 vs. a typical 130 for a Wednesday (-73%, score -3.7)."
+      }
+    ],
+    "observations": [],
+    "category_drivers": [
+      {
+        "category": "bed_bath_table",
+        "actual": 2.0,
+        "baseline": 11.5,
+        "change": -9.5,
+        "share_of_total_change_pct": 11.0
+      },
+      {
+        "category": "sports_leisure",
+        "actual": 1.0,
+        "baseline": 9.5,
+        "change": -8.5,
+        "share_of_total_change_pct": 9.9
+      },
+      {
+        "category": "toys",
+        "actual": 0.0,
+        "baseline": 7.5,
+        "change": -7.5,
+        "share_of_total_change_pct": 8.7
+      }
+    ],
+    "calendar": null,
+    "investigate": [
+      "acquisition channels (ads, SEO, marketplaces)",
+      "sign-up or first-checkout issues",
+      "checkout or payment errors",
+      "site or app outage",
+      "paused marketing campaigns",
+      "stock-outs in top categories"
+    ],
+    "disclaimer": "Possible areas to investigate (not confirmed). The data shows when and how much, not why."
+  },
+  {
+    "day": "2017-09-16",
+    "weekday": "Saturday",
+    "headline": "Late delivery rate rose to 9.6% (typical 2.1%)",
+    "lead_metric": "late_delivery_rate",
+    "severity": "Low",
+    "max_abs_score": 3.76,
+    "harmful": true,
+    "methods": [
+      "isolation_forest",
+      "seasonal"
+    ],
+    "what_changed": [
+      {
+        "metric": "late_delivery_rate",
+        "label": "Late delivery rate",
+        "actual": 9.6,
+        "baseline": 2.07,
+        "deviation_pct": 363.8,
+        "score": 3.76,
+        "direction": "up",
+        "severity": "Low",
+        "harmful": true,
+        "text": "Late delivery rate: 9.6% vs. a typical 2.1% for a Saturday (+7.5 pts, score +3.8)."
+      }
+    ],
+    "observations": [
+      "Delivery and review metrics are measured for orders placed on this day (they are known only after delivery)."
+    ],
+    "category_drivers": [],
+    "calendar": null,
+    "investigate": [
+      "carrier capacity",
+      "regional disruption",
+      "seller dispatch delays",
+      "unrealistic delivery-date estimates"
+    ],
+    "disclaimer": "Possible areas to investigate (not confirmed). The data shows when and how much, not why."
+  },
+  {
+    "day": "2018-02-26",
+    "weekday": "Monday",
+    "headline": "Average order value spiked 28% (+1 related metric)",
+    "lead_metric": "avg_order_value",
+    "severity": "Low",
+    "max_abs_score": 3.74,
+    "harmful": true,
+    "methods": [
+      "isolation_forest",
+      "seasonal"
+    ],
+    "what_changed": [
+      {
+        "metric": "avg_review_score",
+        "label": "Average review score",
+        "actual": 3.456,
+        "baseline": 3.9345,
+        "deviation_pct": -12.2,
+        "score": -3.74,
+        "direction": "down",
+        "severity": "Low",
+        "harmful": true,
+        "text": "Average review score: 3.46 stars vs. a typical 3.93 stars for a Monday (-0.48 stars, score -3.7)."
+      },
+      {
+        "metric": "avg_order_value",
+        "label": "Average order value",
+        "actual": 148.92,
+        "baseline": 116.605,
+        "deviation_pct": 27.7,
+        "score": 3.66,
+        "direction": "up",
+        "severity": "Low",
+        "harmful": true,
+        "text": "Average order value: R$ 148.92 vs. a typical R$ 116.61 for a Monday (+28%, score +3.7)."
+      }
+    ],
+    "observations": [
+      "Delivery and review metrics are measured for orders placed on this day (they are known only after delivery)."
+    ],
+    "category_drivers": [
+      {
+        "category": "health_beauty",
+        "actual": 6133.75,
+        "baseline": 2934.9,
+        "change": 3198.85,
+        "share_of_total_change_pct": 18.1
+      },
+      {
+        "category": "toys",
+        "actual": 2624.68,
+        "baseline": 485.29,
+        "change": 2139.39,
+        "share_of_total_change_pct": 12.1
+      },
+      {
+        "category": "small_appliances",
+        "actual": 2076.75,
+        "baseline": 49.5,
+        "change": 2027.25,
+        "share_of_total_change_pct": 11.5
+      }
+    ],
+    "calendar": null,
+    "investigate": [
+      "late deliveries for these orders",
+      "product quality in specific categories",
+      "wrong or damaged items",
+      "a few very large orders",
+      "shift toward high-price categories",
+      "pricing errors"
+    ],
+    "disclaimer": "Possible areas to investigate (not confirmed). The data shows when and how much, not why."
+  },
+  {
+    "day": "2017-09-18",
+    "weekday": "Monday",
+    "headline": "Late delivery rate rose to 11.7% (typical 4.4%)",
+    "lead_metric": "late_delivery_rate",
+    "severity": "Low",
+    "max_abs_score": 3.68,
+    "harmful": true,
+    "methods": [
+      "seasonal"
+    ],
+    "what_changed": [
+      {
+        "metric": "late_delivery_rate",
+        "label": "Late delivery rate",
+        "actual": 11.73,
+        "baseline": 4.38,
+        "deviation_pct": 167.8,
+        "score": 3.68,
+        "direction": "up",
+        "severity": "Low",
+        "harmful": true,
+        "text": "Late delivery rate: 11.7% vs. a typical 4.4% for a Monday (+7.4 pts, score +3.7)."
+      }
+    ],
+    "observations": [
+      "Delivery and review metrics are measured for orders placed on this day (they are known only after delivery)."
+    ],
+    "category_drivers": [],
+    "calendar": null,
+    "investigate": [
+      "carrier capacity",
+      "regional disruption",
+      "seller dispatch delays",
+      "unrealistic delivery-date estimates"
+    ],
+    "disclaimer": "Possible areas to investigate (not confirmed). The data shows when and how much, not why."
+  },
+  {
+    "day": "2017-04-01",
+    "weekday": "Saturday",
+    "headline": "Average order value spiked 78%",
+    "lead_metric": "avg_order_value",
+    "severity": "Low",
+    "max_abs_score": 3.64,
+    "harmful": true,
+    "methods": [
+      "isolation_forest",
+      "seasonal"
+    ],
+    "what_changed": [
+      {
+        "metric": "avg_order_value",
+        "label": "Average order value",
+        "actual": 264.14,
+        "baseline": 148.82,
+        "deviation_pct": 77.5,
+        "score": 3.64,
+        "direction": "up",
+        "severity": "Low",
+        "harmful": true,
+        "text": "Average order value: R$ 264.14 vs. a typical R$ 148.82 for a Saturday (+78%, score +3.6)."
+      }
+    ],
+    "observations": [],
+    "category_drivers": [
+      {
+        "category": "small_appliances",
+        "actual": 7388.0,
+        "baseline": 172.36,
+        "change": 7215.65,
+        "share_of_total_change_pct": 87.5
+      },
+      {
+        "category": "cool_stuff",
+        "actual": 2432.89,
+        "baseline": 277.34,
+        "change": 2155.55,
+        "share_of_total_change_pct": 26.1
+      },
+      {
+        "category": "sports_leisure",
+        "actual": 274.7,
+        "baseline": 1311.51,
+        "change": -1036.81,
+        "share_of_total_change_pct": -12.6
+      }
+    ],
+    "calendar": null,
+    "investigate": [
+      "a few very large orders",
+      "shift toward high-price categories",
+      "pricing errors"
+    ],
+    "disclaimer": "Possible areas to investigate (not confirmed). The data shows when and how much, not why."
+  },
+  {
+    "day": "2017-09-01",
+    "weekday": "Friday",
+    "headline": "Revenue spiked 60%",
+    "lead_metric": "revenue",
+    "severity": "Low",
+    "max_abs_score": 3.61,
+    "harmful": false,
+    "methods": [
+      "isolation_forest",
+      "seasonal"
+    ],
+    "what_changed": [
+      {
+        "metric": "revenue",
+        "label": "Revenue",
+        "actual": 28419.14,
+        "baseline": 17746.815,
+        "deviation_pct": 60.1,
+        "score": 3.61,
+        "direction": "up",
+        "severity": "Low",
+        "harmful": false,
+        "text": "Revenue: R$ 28,419 vs. a typical R$ 17,747 for a Friday (+60%, score +3.6)."
+      }
+    ],
+    "observations": [],
+    "category_drivers": [
+      {
+        "category": "computers",
+        "actual": 8800.0,
+        "baseline": 0.0,
+        "change": 8800.0,
+        "share_of_total_change_pct": 63.3
+      },
+      {
+        "category": "watches_gifts",
+        "actual": 2524.26,
+        "baseline": 930.34,
+        "change": 1593.92,
+        "share_of_total_change_pct": 11.5
+      },
+      {
+        "category": "musical_instruments",
+        "actual": 1491.9,
+        "baseline": 19.95,
+        "change": 1471.95,
+        "share_of_total_change_pct": 10.6
+      }
+    ],
+    "calendar": null,
+    "investigate": [
+      "higher order volume",
+      "high-value orders",
+      "promotions"
+    ],
+    "disclaimer": "Possible areas to investigate (not confirmed). The data shows when and how much, not why."
+  },
+  {
+    "day": "2018-08-10",
+    "weekday": "Friday",
+    "headline": "Late delivery rate rose to 10.4% (typical 3.4%)",
+    "lead_metric": "late_delivery_rate",
+    "severity": "Low",
+    "max_abs_score": 3.53,
+    "harmful": true,
+    "methods": [
+      "seasonal"
+    ],
+    "what_changed": [
+      {
+        "metric": "late_delivery_rate",
+        "label": "Late delivery rate",
+        "actual": 10.44,
+        "baseline": 3.37,
+        "deviation_pct": 209.8,
+        "score": 3.53,
+        "direction": "up",
+        "severity": "Low",
+        "harmful": true,
+        "text": "Late delivery rate: 10.4% vs. a typical 3.4% for a Friday (+7.1 pts, score +3.5)."
+      }
+    ],
+    "observations": [
+      "Delivery and review metrics are measured for orders placed on this day (they are known only after delivery)."
+    ],
+    "category_drivers": [],
+    "calendar": null,
+    "investigate": [
+      "carrier capacity",
+      "regional disruption",
+      "seller dispatch delays",
+      "unrealistic delivery-date estimates"
+    ],
+    "disclaimer": "Possible areas to investigate (not confirmed). The data shows when and how much, not why."
+  },
+  {
+    "day": "2017-09-12",
+    "weekday": "Tuesday",
+    "headline": "Late delivery rate rose to 9.5% (typical 2.5%)",
+    "lead_metric": "late_delivery_rate",
+    "severity": "Low",
+    "max_abs_score": 3.52,
+    "harmful": true,
+    "methods": [
+      "isolation_forest",
+      "seasonal"
+    ],
+    "what_changed": [
+      {
+        "metric": "late_delivery_rate",
+        "label": "Late delivery rate",
+        "actual": 9.5,
+        "baseline": 2.455,
+        "deviation_pct": 287.0,
+        "score": 3.52,
+        "direction": "up",
+        "severity": "Low",
+        "harmful": true,
+        "text": "Late delivery rate: 9.5% vs. a typical 2.5% for a Tuesday (+7.0 pts, score +3.5)."
+      }
+    ],
+    "observations": [
+      "Delivery and review metrics are measured for orders placed on this day (they are known only after delivery)."
+    ],
+    "category_drivers": [],
+    "calendar": null,
+    "investigate": [
+      "carrier capacity",
+      "regional disruption",
+      "seller dispatch delays",
+      "unrealistic delivery-date estimates"
+    ],
+    "disclaimer": "Possible areas to investigate (not confirmed). The data shows when and how much, not why."
+  },
+  {
+    "day": "2017-07-18",
+    "weekday": "Tuesday",
+    "headline": "New customers spiked 43%",
+    "lead_metric": "new_customers",
+    "severity": "Low",
+    "max_abs_score": 3.43,
+    "harmful": false,
+    "methods": [
+      "isolation_forest"
+    ],
+    "what_changed": [
+      {
+        "metric": "new_customers",
+        "label": "New customers",
+        "actual": 185.0,
+        "baseline": 129.0,
+        "deviation_pct": 43.4,
+        "score": 3.43,
+        "direction": "up",
+        "severity": "Low",
+        "harmful": false,
+        "text": "New customers: 185 vs. a typical 129 for a Tuesday (+43%, score +3.4)."
+      }
+    ],
+    "observations": [
+      "No single metric crossed its own threshold; the multivariate model flagged the combination of moves as unusual."
+    ],
+    "category_drivers": [
+      {
+        "category": "auto",
+        "actual": 4203.68,
+        "baseline": 503.27,
+        "change": 3700.41,
+        "share_of_total_change_pct": 26.0
+      },
+      {
+        "category": "garden_tools",
+        "actual": 2641.96,
+        "baseline": 412.05,
+        "change": 2229.91,
+        "share_of_total_change_pct": 15.7
+      },
+      {
+        "category": "health_beauty",
+        "actual": 2409.89,
+        "baseline": 957.21,
+        "change": 1452.68,
+        "share_of_total_change_pct": 10.2
+      }
+    ],
+    "calendar": null,
+    "investigate": [
+      "new campaigns or channels",
+      "seasonal demand"
+    ],
+    "disclaimer": "Possible areas to investigate (not confirmed). The data shows when and how much, not why."
+  },
+  {
+    "day": "2018-02-28",
+    "weekday": "Wednesday",
+    "headline": "Average review score fell to 3.60 stars (typical 4.08 stars)",
+    "lead_metric": "avg_review_score",
+    "severity": "Low",
+    "max_abs_score": 3.39,
+    "harmful": true,
+    "methods": [
+      "isolation_forest"
+    ],
+    "what_changed": [
+      {
+        "metric": "avg_review_score",
+        "label": "Average review score",
+        "actual": 3.604,
+        "baseline": 4.0809999999999995,
+        "deviation_pct": -11.7,
+        "score": -3.39,
+        "direction": "down",
+        "severity": "Low",
+        "harmful": true,
+        "text": "Average review score: 3.60 stars vs. a typical 4.08 stars for a Wednesday (-0.48 stars, score -3.4)."
+      }
+    ],
+    "observations": [
+      "Delivery and review metrics are measured for orders placed on this day (they are known only after delivery).",
+      "No single metric crossed its own threshold; the multivariate model flagged the combination of moves as unusual."
+    ],
+    "category_drivers": [],
+    "calendar": null,
+    "investigate": [
+      "late deliveries for these orders",
+      "product quality in specific categories",
+      "wrong or damaged items"
+    ],
+    "disclaimer": "Possible areas to investigate (not confirmed). The data shows when and how much, not why."
+  },
+  {
+    "day": "2018-07-31",
+    "weekday": "Tuesday",
+    "headline": "Late delivery rate rose to 11.5% (typical 4.8%)",
+    "lead_metric": "late_delivery_rate",
+    "severity": "Low",
+    "max_abs_score": 3.35,
+    "harmful": true,
+    "methods": [
+      "isolation_forest"
+    ],
+    "what_changed": [
+      {
+        "metric": "late_delivery_rate",
+        "label": "Late delivery rate",
+        "actual": 11.5,
+        "baseline": 4.805,
+        "deviation_pct": 139.3,
+        "score": 3.35,
+        "direction": "up",
+        "severity": "Low",
+        "harmful": true,
+        "text": "Late delivery rate: 11.5% vs. a typical 4.8% for a Tuesday (+6.7 pts, score +3.4)."
+      }
+    ],
+    "observations": [
+      "Delivery and review metrics are measured for orders placed on this day (they are known only after delivery).",
+      "No single metric crossed its own threshold; the multivariate model flagged the combination of moves as unusual."
+    ],
+    "category_drivers": [],
+    "calendar": null,
+    "investigate": [
+      "carrier capacity",
+      "regional disruption",
+      "seller dispatch delays",
+      "unrealistic delivery-date estimates"
+    ],
+    "disclaimer": "Possible areas to investigate (not confirmed). The data shows when and how much, not why."
+  },
+  {
+    "day": "2017-12-25",
+    "weekday": "Monday",
+    "headline": "Revenue dropped 74%",
+    "lead_metric": "revenue",
+    "severity": "Low",
+    "max_abs_score": 3.33,
+    "harmful": true,
+    "methods": [
+      "isolation_forest"
+    ],
+    "what_changed": [
+      {
+        "metric": "revenue",
+        "label": "Revenue",
+        "actual": 10381.34,
+        "baseline": 40126.96,
+        "deviation_pct": -74.1,
+        "score": -3.33,
+        "direction": "down",
+        "severity": "Low",
+        "harmful": true,
+        "text": "Revenue: R$ 10,381 vs. a typical R$ 40,127 for a Monday (-74%, score -3.3)."
+      }
+    ],
+    "observations": [
+      "No single metric crossed its own threshold; the multivariate model flagged the combination of moves as unusual."
+    ],
+    "category_drivers": [
+      {
+        "category": "health_beauty",
+        "actual": 478.77,
+        "baseline": 2970.31,
+        "change": -2491.54,
+        "share_of_total_change_pct": 9.8
+      },
+      {
+        "category": "watches_gifts",
+        "actual": 851.72,
+        "baseline": 3174.09,
+        "change": -2322.37,
+        "share_of_total_change_pct": 9.1
+      },
+      {
+        "category": "auto",
+        "actual": 109.9,
+        "baseline": 2408.31,
+        "change": -2298.41,
+        "share_of_total_change_pct": 9.0
+      }
+    ],
+    "calendar": "Coincides with Christmas.",
+    "investigate": [
+      "lower order volume",
+      "smaller baskets or heavier discounting",
+      "category mix shift"
+    ],
+    "disclaimer": "Possible areas to investigate (not confirmed). The data shows when and how much, not why."
+  },
+  {
+    "day": "2018-02-27",
+    "weekday": "Tuesday",
+    "headline": "Average review score fell to 3.45 stars (typical 3.88 stars)",
+    "lead_metric": "avg_review_score",
+    "severity": "Low",
+    "max_abs_score": 3.33,
+    "harmful": true,
+    "methods": [
+      "isolation_forest"
+    ],
+    "what_changed": [
+      {
+        "metric": "avg_review_score",
+        "label": "Average review score",
+        "actual": 3.454,
+        "baseline": 3.884,
+        "deviation_pct": -11.1,
+        "score": -3.33,
+        "direction": "down",
+        "severity": "Low",
+        "harmful": true,
+        "text": "Average review score: 3.45 stars vs. a typical 3.88 stars for a Tuesday (-0.43 stars, score -3.3)."
+      }
+    ],
+    "observations": [
+      "Delivery and review metrics are measured for orders placed on this day (they are known only after delivery).",
+      "No single metric crossed its own threshold; the multivariate model flagged the combination of moves as unusual."
+    ],
+    "category_drivers": [],
+    "calendar": null,
+    "investigate": [
+      "late deliveries for these orders",
+      "product quality in specific categories",
+      "wrong or damaged items"
+    ],
+    "disclaimer": "Possible areas to investigate (not confirmed). The data shows when and how much, not why."
+  },
+  {
+    "day": "2018-07-30",
+    "weekday": "Monday",
+    "headline": "Late delivery rate rose to 12.2% (typical 5.8%)",
+    "lead_metric": "late_delivery_rate",
+    "severity": "Low",
+    "max_abs_score": 3.24,
+    "harmful": true,
+    "methods": [
+      "isolation_forest"
+    ],
+    "what_changed": [
+      {
+        "metric": "late_delivery_rate",
+        "label": "Late delivery rate",
+        "actual": 12.23,
+        "baseline": 5.76,
+        "deviation_pct": 112.3,
+        "score": 3.24,
+        "direction": "up",
+        "severity": "Low",
+        "harmful": true,
+        "text": "Late delivery rate: 12.2% vs. a typical 5.8% for a Monday (+6.5 pts, score +3.2)."
+      }
+    ],
+    "observations": [
+      "Delivery and review metrics are measured for orders placed on this day (they are known only after delivery).",
+      "No single metric crossed its own threshold; the multivariate model flagged the combination of moves as unusual."
+    ],
+    "category_drivers": [],
+    "calendar": null,
+    "investigate": [
+      "carrier capacity",
+      "regional disruption",
+      "seller dispatch delays",
+      "unrealistic delivery-date estimates"
+    ],
+    "disclaimer": "Possible areas to investigate (not confirmed). The data shows when and how much, not why."
+  },
+  {
+    "day": "2017-06-26",
+    "weekday": "Monday",
+    "headline": "New customers dropped 53%",
+    "lead_metric": "new_customers",
+    "severity": "Low",
+    "max_abs_score": 3.21,
+    "harmful": true,
+    "methods": [
+      "isolation_forest"
+    ],
+    "what_changed": [
+      {
+        "metric": "new_customers",
+        "label": "New customers",
+        "actual": 69.0,
+        "baseline": 147.5,
+        "deviation_pct": -53.2,
+        "score": -3.21,
+        "direction": "down",
+        "severity": "Low",
+        "harmful": true,
+        "text": "New customers: 69 vs. a typical 148 for a Monday (-53%, score -3.2)."
+      }
+    ],
+    "observations": [
+      "No single metric crossed its own threshold; the multivariate model flagged the combination of moves as unusual."
+    ],
+    "category_drivers": [
+      {
+        "category": "computers_accessories",
+        "actual": 4142.3,
+        "baseline": 1815.25,
+        "change": 2327.06,
+        "share_of_total_change_pct": -48.6
+      },
+      {
+        "category": "auto",
+        "actual": 30.0,
+        "baseline": 1565.8,
+        "change": -1535.8,
+        "share_of_total_change_pct": 32.1
+      },
+      {
+        "category": "agro_industry_and_commerce",
+        "actual": 1390.0,
+        "baseline": 0.0,
+        "change": 1390.0,
+        "share_of_total_change_pct": -29.0
+      }
+    ],
+    "calendar": null,
+    "investigate": [
+      "acquisition channels (ads, SEO, marketplaces)",
+      "sign-up or first-checkout issues"
+    ],
+    "disclaimer": "Possible areas to investigate (not confirmed). The data shows when and how much, not why."
+  },
+  {
+    "day": "2018-05-07",
+    "weekday": "Monday",
+    "headline": "Orders spiked 40%",
+    "lead_metric": "orders",
+    "severity": "Low",
+    "max_abs_score": 3.2,
+    "harmful": false,
+    "methods": [
+      "isolation_forest"
+    ],
+    "what_changed": [
+      {
+        "metric": "orders",
+        "label": "Orders",
+        "actual": 372.0,
+        "baseline": 266.5,
+        "deviation_pct": 39.6,
+        "score": 3.2,
+        "direction": "up",
+        "severity": "Low",
+        "harmful": false,
+        "text": "Orders: 372 vs. a typical 266 for a Monday (+40%, score +3.2)."
+      }
+    ],
+    "observations": [
+      "No single metric crossed its own threshold; the multivariate model flagged the combination of moves as unusual."
+    ],
+    "category_drivers": [
+      {
+        "category": "watches_gifts",
+        "actual": 41.0,
+        "baseline": 19.5,
+        "change": 21.5,
+        "share_of_total_change_pct": 19.8
+      },
+      {
+        "category": "health_beauty",
+        "actual": 43.0,
+        "baseline": 27.0,
+        "change": 16.0,
+        "share_of_total_change_pct": 14.7
+      },
+      {
+        "category": "housewares",
+        "actual": 27.0,
+        "baseline": 12.5,
+        "change": 14.5,
+        "share_of_total_change_pct": 13.4
+      }
+    ],
+    "calendar": null,
+    "investigate": [
+      "promotions or campaigns",
+      "seasonal demand",
+      "fulfilment capacity for the extra volume",
+      "bot or duplicate orders"
+    ],
+    "disclaimer": "Possible areas to investigate (not confirmed). The data shows when and how much, not why."
+  },
+  {
+    "day": "2018-05-22",
+    "weekday": "Tuesday",
+    "headline": "New customers dropped 36%",
+    "lead_metric": "new_customers",
+    "severity": "Low",
+    "max_abs_score": 3.08,
+    "harmful": true,
+    "methods": [
+      "isolation_forest"
+    ],
+    "what_changed": [
+      {
+        "metric": "new_customers",
+        "label": "New customers",
+        "actual": 186.0,
+        "baseline": 291.0,
+        "deviation_pct": -36.1,
+        "score": -3.08,
+        "direction": "down",
+        "severity": "Low",
+        "harmful": true,
+        "text": "New customers: 186 vs. a typical 291 for a Tuesday (-36%, score -3.1)."
+      }
+    ],
+    "observations": [
+      "No single metric crossed its own threshold; the multivariate model flagged the combination of moves as unusual."
+    ],
+    "category_drivers": [
+      {
+        "category": "computers_accessories",
+        "actual": 5123.25,
+        "baseline": 1428.13,
+        "change": 3695.11,
+        "share_of_total_change_pct": -36.9
+      },
+      {
+        "category": "sports_leisure",
+        "actual": 1360.05,
+        "baseline": 3903.6,
+        "change": -2543.55,
+        "share_of_total_change_pct": 25.4
+      },
+      {
+        "category": "watches_gifts",
+        "actual": 2667.0,
+        "baseline": 5113.4,
+        "change": -2446.4,
+        "share_of_total_change_pct": 24.4
+      }
+    ],
+    "calendar": "Falls within the Brazil truckers' strike (nationwide road freight stoppage).",
+    "investigate": [
+      "acquisition channels (ads, SEO, marketplaces)",
+      "sign-up or first-checkout issues"
+    ],
+    "disclaimer": "Possible areas to investigate (not confirmed). The data shows when and how much, not why."
+  },
+  {
+    "day": "2017-09-02",
+    "weekday": "Saturday",
+    "headline": "Average order value spiked 52%",
+    "lead_metric": "avg_order_value",
+    "severity": "Low",
+    "max_abs_score": 2.98,
+    "harmful": true,
+    "methods": [
+      "isolation_forest"
+    ],
+    "what_changed": [
+      {
+        "metric": "avg_order_value",
+        "label": "Average order value",
+        "actual": 174.31,
+        "baseline": 114.725,
+        "deviation_pct": 51.9,
+        "score": 2.98,
+        "direction": "up",
+        "severity": "Low",
+        "harmful": true,
+        "text": "Average order value: R$ 174.31 vs. a typical R$ 114.72 for a Saturday (+52%, score +3.0)."
+      }
+    ],
+    "observations": [
+      "No single metric crossed its own threshold; the multivariate model flagged the combination of moves as unusual."
+    ],
+    "category_drivers": [
+      {
+        "category": "computers",
+        "actual": 5600.0,
+        "baseline": 0.0,
+        "change": 5600.0,
+        "share_of_total_change_pct": 70.7
+      },
+      {
+        "category": "watches_gifts",
+        "actual": 295.9,
+        "baseline": 1194.26,
+        "change": -898.36,
+        "share_of_total_change_pct": -11.3
+      },
+      {
+        "category": "baby",
+        "actual": 1063.73,
+        "baseline": 171.49,
+        "change": 892.25,
+        "share_of_total_change_pct": 11.3
+      }
+    ],
+    "calendar": null,
+    "investigate": [
+      "a few very large orders",
+      "shift toward high-price categories",
+      "pricing errors"
+    ],
+    "disclaimer": "Possible areas to investigate (not confirmed). The data shows when and how much, not why."
+  },
+  {
+    "day": "2017-09-26",
+    "weekday": "Tuesday",
+    "headline": "Average review score rose to 4.38 stars (typical 4.10 stars)",
+    "lead_metric": "avg_review_score",
+    "severity": "Low",
+    "max_abs_score": 2.77,
+    "harmful": false,
+    "methods": [
+      "isolation_forest"
+    ],
+    "what_changed": [
+      {
+        "metric": "avg_review_score",
+        "label": "Average review score",
+        "actual": 4.378,
+        "baseline": 4.096,
+        "deviation_pct": 6.9,
+        "score": 2.77,
+        "direction": "up",
+        "severity": "Low",
+        "harmful": false,
+        "text": "Average review score: 4.38 stars vs. a typical 4.10 stars for a Tuesday (+0.28 stars, score +2.8)."
+      }
+    ],
+    "observations": [
+      "Delivery and review metrics are measured for orders placed on this day (they are known only after delivery).",
+      "No single metric crossed its own threshold; the multivariate model flagged the combination of moves as unusual."
+    ],
+    "category_drivers": [],
+    "calendar": null,
+    "investigate": [],
+    "disclaimer": "Possible areas to investigate (not confirmed). The data shows when and how much, not why."
+  },
+  {
+    "day": "2017-12-19",
+    "weekday": "Tuesday",
+    "headline": "Average review score rose to 4.26 stars (typical 3.93 stars)",
+    "lead_metric": "avg_review_score",
+    "severity": "Low",
+    "max_abs_score": 2.76,
+    "harmful": false,
+    "methods": [
+      "isolation_forest"
+    ],
+    "what_changed": [
+      {
+        "metric": "avg_review_score",
+        "label": "Average review score",
+        "actual": 4.259,
+        "baseline": 3.9325,
+        "deviation_pct": 8.3,
+        "score": 2.76,
+        "direction": "up",
+        "severity": "Low",
+        "harmful": false,
+        "text": "Average review score: 4.26 stars vs. a typical 3.93 stars for a Tuesday (+0.33 stars, score +2.8)."
+      }
+    ],
+    "observations": [
+      "Delivery and review metrics are measured for orders placed on this day (they are known only after delivery).",
+      "No single metric crossed its own threshold; the multivariate model flagged the combination of moves as unusual."
+    ],
+    "category_drivers": [],
+    "calendar": "Falls within the pre-Christmas shopping period.",
+    "investigate": [],
+    "disclaimer": "Possible areas to investigate (not confirmed). The data shows when and how much, not why."
+  },
+  {
+    "day": "2017-09-06",
+    "weekday": "Wednesday",
+    "headline": "Late delivery rate rose to 8.0% (typical 2.5%)",
+    "lead_metric": "late_delivery_rate",
+    "severity": "Low",
+    "max_abs_score": 2.73,
+    "harmful": true,
+    "methods": [
+      "isolation_forest"
+    ],
+    "what_changed": [
+      {
+        "metric": "late_delivery_rate",
+        "label": "Late delivery rate",
+        "actual": 7.97,
+        "baseline": 2.505,
+        "deviation_pct": 218.2,
+        "score": 2.73,
+        "direction": "up",
+        "severity": "Low",
+        "harmful": true,
+        "text": "Late delivery rate: 8.0% vs. a typical 2.5% for a Wednesday (+5.5 pts, score +2.7)."
+      }
+    ],
+    "observations": [
+      "Delivery and review metrics are measured for orders placed on this day (they are known only after delivery).",
+      "No single metric crossed its own threshold; the multivariate model flagged the combination of moves as unusual."
+    ],
+    "category_drivers": [],
+    "calendar": null,
+    "investigate": [
+      "carrier capacity",
+      "regional disruption",
+      "seller dispatch delays",
+      "unrealistic delivery-date estimates"
+    ],
+    "disclaimer": "Possible areas to investigate (not confirmed). The data shows when and how much, not why."
+  },
+  {
+    "day": "2017-12-24",
+    "weekday": "Sunday",
+    "headline": "Revenue dropped 79%",
+    "lead_metric": "revenue",
+    "severity": "Low",
+    "max_abs_score": 2.57,
+    "harmful": true,
+    "methods": [
+      "isolation_forest"
+    ],
+    "what_changed": [
+      {
+        "metric": "revenue",
+        "label": "Revenue",
+        "actual": 5643.01,
+        "baseline": 26979.355,
+        "deviation_pct": -79.1,
+        "score": -2.57,
+        "direction": "down",
+        "severity": "Low",
+        "harmful": true,
+        "text": "Revenue: R$ 5,643 vs. a typical R$ 26,979 for a Sunday (-79%, score -2.6)."
+      }
+    ],
+    "observations": [
+      "No single metric crossed its own threshold; the multivariate model flagged the combination of moves as unusual."
+    ],
+    "category_drivers": [
+      {
+        "category": "toys",
+        "actual": 119.98,
+        "baseline": 3341.45,
+        "change": -3221.47,
+        "share_of_total_change_pct": 15.1
+      },
+      {
+        "category": "health_beauty",
+        "actual": 666.25,
+        "baseline": 3220.98,
+        "change": -2554.73,
+        "share_of_total_change_pct": 12.0
+      },
+      {
+        "category": "watches_gifts",
+        "actual": 397.29,
+        "baseline": 2754.41,
+        "change": -2357.12,
+        "share_of_total_change_pct": 11.1
+      }
+    ],
+    "calendar": "Falls within the pre-Christmas shopping period.",
+    "investigate": [
+      "lower order volume",
+      "smaller baskets or heavier discounting",
+      "category mix shift"
+    ],
+    "disclaimer": "Possible areas to investigate (not confirmed). The data shows when and how much, not why."
+  },
+  {
+    "day": "2018-05-26",
+    "weekday": "Saturday",
+    "headline": "New customers dropped 48%",
+    "lead_metric": "new_customers",
+    "severity": "Low",
+    "max_abs_score": 2.51,
+    "harmful": true,
+    "methods": [
+      "isolation_forest"
+    ],
+    "what_changed": [
+      {
+        "metric": "new_customers",
+        "label": "New customers",
+        "actual": 91.0,
+        "baseline": 176.5,
+        "deviation_pct": -48.4,
+        "score": -2.51,
+        "direction": "down",
+        "severity": "Low",
+        "harmful": true,
+        "text": "New customers: 91 vs. a typical 176 for a Saturday (-48%, score -2.5)."
+      }
+    ],
+    "observations": [
+      "No single metric crossed its own threshold; the multivariate model flagged the combination of moves as unusual."
+    ],
+    "category_drivers": [
+      {
+        "category": "watches_gifts",
+        "actual": 861.11,
+        "baseline": 3354.08,
+        "change": -2492.97,
+        "share_of_total_change_pct": 32.0
+      },
+      {
+        "category": "home_appliances_2",
+        "actual": 109.9,
+        "baseline": 1430.0,
+        "change": -1320.1,
+        "share_of_total_change_pct": 17.0
+      },
+      {
+        "category": "telephony",
+        "actual": 1179.88,
+        "baseline": 241.54,
+        "change": 938.35,
+        "share_of_total_change_pct": -12.0
+      }
+    ],
+    "calendar": "Falls within the Brazil truckers' strike (nationwide road freight stoppage).",
+    "investigate": [
+      "acquisition channels (ads, SEO, marketplaces)",
+      "sign-up or first-checkout issues"
+    ],
+    "disclaimer": "Possible areas to investigate (not confirmed). The data shows when and how much, not why."
+  },
+  {
+    "day": "2017-04-12",
+    "weekday": "Wednesday",
+    "headline": "Average review score fell to 3.82 stars (typical 4.21 stars)",
+    "lead_metric": "avg_review_score",
+    "severity": "Low",
+    "max_abs_score": 2.41,
+    "harmful": true,
+    "methods": [
+      "isolation_forest"
+    ],
+    "what_changed": [
+      {
+        "metric": "avg_review_score",
+        "label": "Average review score",
+        "actual": 3.823,
+        "baseline": 4.2075,
+        "deviation_pct": -9.1,
+        "score": -2.41,
+        "direction": "down",
+        "severity": "Low",
+        "harmful": true,
+        "text": "Average review score: 3.82 stars vs. a typical 4.21 stars for a Wednesday (-0.38 stars, score -2.4)."
+      }
+    ],
+    "observations": [
+      "Delivery and review metrics are measured for orders placed on this day (they are known only after delivery).",
+      "No single metric crossed its own threshold; the multivariate model flagged the combination of moves as unusual."
+    ],
+    "category_drivers": [],
+    "calendar": null,
+    "investigate": [
+      "late deliveries for these orders",
+      "product quality in specific categories",
+      "wrong or damaged items"
+    ],
+    "disclaimer": "Possible areas to investigate (not confirmed). The data shows when and how much, not why."
+  },
+  {
+    "day": "2018-07-11",
+    "weekday": "Wednesday",
+    "headline": "Late delivery rate rose to 8.1% (typical 1.1%)",
+    "lead_metric": "late_delivery_rate",
+    "severity": "Low",
+    "max_abs_score": 2.17,
+    "harmful": true,
+    "methods": [
+      "isolation_forest"
+    ],
+    "what_changed": [
+      {
+        "metric": "late_delivery_rate",
+        "label": "Late delivery rate",
+        "actual": 8.13,
+        "baseline": 1.065,
+        "deviation_pct": 663.4,
+        "score": 2.17,
+        "direction": "up",
+        "severity": "Low",
+        "harmful": true,
+        "text": "Late delivery rate: 8.1% vs. a typical 1.1% for a Wednesday (+7.1 pts, score +2.2)."
+      }
+    ],
+    "observations": [
+      "Delivery and review metrics are measured for orders placed on this day (they are known only after delivery).",
+      "No single metric crossed its own threshold; the multivariate model flagged the combination of moves as unusual."
+    ],
+    "category_drivers": [],
+    "calendar": null,
+    "investigate": [
+      "carrier capacity",
+      "regional disruption",
+      "seller dispatch delays",
+      "unrealistic delivery-date estimates"
+    ],
+    "disclaimer": "Possible areas to investigate (not confirmed). The data shows when and how much, not why."
+  },
+  {
+    "day": "2017-09-25",
+    "weekday": "Monday",
+    "headline": "Late delivery rate fell to 0.8% (typical 4.9%)",
+    "lead_metric": "late_delivery_rate",
+    "severity": "Low",
+    "max_abs_score": 2.08,
+    "harmful": false,
+    "methods": [
+      "isolation_forest"
+    ],
+    "what_changed": [
+      {
+        "metric": "late_delivery_rate",
+        "label": "Late delivery rate",
+        "actual": 0.78,
+        "baseline": 4.9350000000000005,
+        "deviation_pct": -84.2,
+        "score": -2.08,
+        "direction": "down",
+        "severity": "Low",
+        "harmful": false,
+        "text": "Late delivery rate: 0.8% vs. a typical 4.9% for a Monday (-4.2 pts, score -2.1)."
+      }
+    ],
+    "observations": [
+      "Delivery and review metrics are measured for orders placed on this day (they are known only after delivery).",
+      "No single metric crossed its own threshold; the multivariate model flagged the combination of moves as unusual."
+    ],
+    "category_drivers": [],
+    "calendar": null,
+    "investigate": [],
+    "disclaimer": "Possible areas to investigate (not confirmed). The data shows when and how much, not why."
+  }
+]

@@ -1,0 +1,9 @@
+level,method,precision,recall,f1,fpr,precision_std,recall_std,f1_std,fpr_std,method_name
+day,combined,0.66,0.778,0.709,0.049,0.087,0.112,0.081,0.019,Seasonal + Isolation Forest
+day,isolation_forest,0.665,0.6,0.623,0.037,0.121,0.131,0.109,0.019,Isolation Forest
+day,seasonal,0.806,0.723,0.755,0.022,0.085,0.115,0.069,0.014,Seasonal robust score
+day,zscore,0.443,0.609,0.501,0.095,0.104,0.131,0.073,0.037,Global z-score (baseline)
+pair,combined,0.695,0.617,0.651,0.007,0.064,0.078,0.061,0.003,Seasonal + Isolation Forest
+pair,isolation_forest,0.646,0.336,0.439,0.005,0.111,0.058,0.07,0.002,Isolation Forest
+pair,seasonal,0.815,0.589,0.679,0.004,0.066,0.087,0.064,0.002,Seasonal robust score
+pair,zscore,0.33,0.5,0.389,0.029,0.097,0.099,0.072,0.012,Global z-score (baseline)

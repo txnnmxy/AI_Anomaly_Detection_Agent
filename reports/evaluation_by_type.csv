@@ -1,0 +1,8 @@
+type,zscore,seasonal,isolation_forest,combined
+aov_shift,0.864,0.727,0.773,0.818
+cancel_spike,1.0,1.0,0.952,1.0
+late_and_review,0.889,0.944,0.889,0.944
+late_run,0.632,0.842,0.474,0.842
+order_drop,0.0,0.263,0.684,0.684
+order_spike,1.0,0.963,1.0,1.0
+review_drop,0.789,0.895,0.684,0.947
